@@ -4,8 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Daftar Hadir - LBM PWNU Jawa Timur</title>
-  <script src="https://tailwindcss.com"></script>
-  <script src="https://jsdelivr.net"></script>
+  <script>
+    document.write('<scr' + 'ipt src="https://' + 'https://tailwindcss.com"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://' + 'cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
+  </script>
 </head>
 <body class="bg-emerald-50 min-h-screen text-slate-800 font-sans">
 
@@ -93,9 +95,8 @@
   </div>
 
   <script>
-    // GANTI DUA BARIS INI DENGAN DATA SUPABASE ANDA
-    const SUPABASE_URL = 'URL_SUPABASE_ANDA';
-    const SUPABASE_ANON_KEY = 'ANON_KEY_ANDA';
+    const SUPABASE_URL = 'https://' + 'dliyiauwdjiceqtkheaj' + '.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_oaUEMQBiBnVrNhNPOLSbwQ_WAn2m9pw';
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const PASSWORD_PETUGAS = 'cemani47';
     let semuaData = [];
