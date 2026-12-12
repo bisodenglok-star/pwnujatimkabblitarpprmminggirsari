@@ -124,33 +124,38 @@
         </form>
       </section>
       <!-- Statistik Total, Jalsah & Per Komisi -->
-      <section class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+            <!-- Statistik Kehadiran PCNU, Jalsah & Per Komisi -->
+      <section class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+        <div class="bg-emerald-900 text-white p-3 rounded-xl shadow-sm text-center">
+          <p class="text-xl font-bold" id="persen-pcnu">0%</p>
+          <p class="text-[11px] text-emerald-200 font-semibold" id="rincian-pcnu">0/45 PCNU Hadir</p>
+          <p class="text-[10px] text-emerald-300 mt-0.5">Total Peserta: <span id="total-hadir" class="font-bold">0</span> org</p>
+        </div>
         <div class="bg-emerald-800 text-white p-3 rounded-xl shadow-sm text-center">
-          <p class="text-xl font-bold" id="total-hadir">0</p>
-          <p class="text-[11px] text-emerald-200 font-medium">Total</p>
+          <p class="text-xl font-bold" id="total-ula">0 <span class="text-xs font-normal text-emerald-200">(0%)</span></p>
+          <p class="text-[11px] text-emerald-100 font-semibold">Jalsah Ula</p>
+          <p class="text-[10px] text-emerald-300 mt-0.5">Dari total daftar hadir</p>
         </div>
-        <div class="bg-emerald-700 text-white p-3 rounded-xl shadow-sm text-center">
-          <p class="text-xl font-bold" id="total-ula">0</p>
-          <p class="text-[11px] text-emerald-100 font-medium">Jalsah Ula</p>
+        <div class="bg-emerald-800 text-white p-3 rounded-xl shadow-sm text-center col-span-2 sm:col-span-1">
+          <p class="text-xl font-bold" id="total-tsani">0 <span class="text-xs font-normal text-emerald-200">(0%)</span></p>
+          <p class="text-[11px] text-emerald-100 font-semibold">Jalsah Tsani</p>
+          <p class="text-[10px] text-emerald-300 mt-0.5">Dari total daftar hadir</p>
         </div>
-        <div class="bg-emerald-700 text-white p-3 rounded-xl shadow-sm text-center">
-          <p class="text-xl font-bold" id="total-tsani">0</p>
-          <p class="text-[11px] text-emerald-100 font-medium">Jalsah Tsani</p>
-        </div>
-                <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
+
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
           <p class="text-xl font-bold text-slate-800" id="total-waqiiyah">0</p>
           <p class="text-[11px] text-slate-700 font-bold">Waqi'iyah</p>
-          <p class="text-[10px] text-emerald-700 font-semibold mt-0.5" id="rincian-waqiiyah">Ula: 0 | Tsani: 0</p>
+          <p class="text-[10px] text-emerald-700 font-semibold mt-0.5" id="rincian-waqiiyah">Ula: 0% | Tsani: 0%</p>
         </div>
         <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
           <p class="text-xl font-bold text-slate-800" id="total-maudluiyah">0</p>
           <p class="text-[11px] text-slate-700 font-bold">Maudlu'iyah</p>
-          <p class="text-[10px] text-amber-700 font-semibold mt-0.5" id="rincian-maudluiyah">Ula: 0 | Tsani: 0</p>
+          <p class="text-[10px] text-amber-700 font-semibold mt-0.5" id="rincian-maudluiyah">Ula: 0% | Tsani: 0%</p>
         </div>
-        <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-sky-500 text-center col-span-2 sm:col-span-1">
           <p class="text-xl font-bold text-slate-800" id="total-qonuniyah">0</p>
           <p class="text-[11px] text-slate-700 font-bold">Qonuniyah</p>
-          <p class="text-[10px] text-sky-700 font-semibold mt-0.5" id="rincian-qonuniyah">Ula: 0 | Tsani: 0</p>
+          <p class="text-[10px] text-sky-700 font-semibold mt-0.5" id="rincian-qonuniyah">Ula: 0% | Tsani: 0%</p>
         </div>
       </section>
 
@@ -344,22 +349,38 @@
       if (!isAbsen) muatDataAdmin();
     }
 
-        function hitungStatistikSemua() {
-      document.getElementById('total-hadir').innerText = semuaData.length;
-      document.getElementById('total-ula').innerText = semuaData.filter(d => d.jalsah_ula).length;
-      document.getElementById('total-tsani').innerText = semuaData.filter(d => d.jalsah_tsani).length;
+            function hitungStatistikSemua() {
+      const total = semuaData.length;
+      const pct = (jml, pembagi) => pembagi > 0 ? Math.round((jml / pembagi) * 100) : 0;
 
-      const listWaqi = semuaData.filter(d => (d.keterangan || '').includes('Waqi'));
-      document.getElementById('total-waqiiyah').innerText = listWaqi.length;
-      document.getElementById('rincian-waqiiyah').innerText = `Ula: ${listWaqi.filter(d => d.jalsah_ula).length} | Tsani: ${listWaqi.filter(d => d.jalsah_tsani).length}`;
+      const pcnuHadirSet = new Set();
+      semuaData.forEach(d => {
+        const u = d.utusan.trim().toLowerCase();
+        daftarPCNU.forEach(p => {
+          if (u === ('pcnu ' + p).toLowerCase()) pcnuHadirSet.add(p);
+        });
+      });
+      const jmlPcnuHadir = pcnuHadirSet.size;
+      document.getElementById('persen-pcnu').innerText = `${pct(jmlPcnuHadir, 45)}%`;
+      document.getElementById('rincian-pcnu').innerText = `${jmlPcnuHadir}/45 PCNU Hadir`;
+      document.getElementById('total-hadir').innerText = total;
 
-      const listMaudlu = semuaData.filter(d => (d.keterangan || '').includes('Maudlu'));
-      document.getElementById('total-maudluiyah').innerText = listMaudlu.length;
-      document.getElementById('rincian-maudluiyah').innerText = `Ula: ${listMaudlu.filter(d => d.jalsah_ula).length} | Tsani: ${listMaudlu.filter(d => d.jalsah_tsani).length}`;
+      const ula = semuaData.filter(d => d.jalsah_ula).length;
+      const tsani = semuaData.filter(d => d.jalsah_tsani).length;
+      document.getElementById('total-ula').innerHTML = `${ula} <span class="text-xs font-normal text-emerald-200">(${pct(ula, total)}%)</span>`;
+      document.getElementById('total-tsani').innerHTML = `${tsani} <span class="text-xs font-normal text-emerald-200">(${pct(tsani, total)}%)</span>`;
 
-      const listQonun = semuaData.filter(d => (d.keterangan || '').includes('Qonun'));
-      document.getElementById('total-qonuniyah').innerText = listQonun.length;
-      document.getElementById('rincian-qonuniyah').innerText = `Ula: ${listQonun.filter(d => d.jalsah_ula).length} | Tsani: ${listQonun.filter(d => d.jalsah_tsani).length}`;
+      const updateKomisi = (kataKunci, idTotal, idRincian) => {
+        const list = semuaData.filter(d => (d.keterangan || '').includes(kataKunci));
+        const u = list.filter(d => d.jalsah_ula).length;
+        const t = list.filter(d => d.jalsah_tsani).length;
+        document.getElementById(idTotal).innerText = list.length;
+        document.getElementById(idRincian).innerText = `Ula: ${u} (${pct(u, list.length)}%) | Tsani: ${t} (${pct(t, list.length)}%)`;
+      };
+
+      updateKomisi('Waqi', 'total-waqiiyah', 'rincian-waqiiyah');
+      updateKomisi('Maudlu', 'total-maudluiyah', 'rincian-maudluiyah');
+      updateKomisi('Qonun', 'total-qonuniyah', 'rincian-qonuniyah');
     }
 
     async function muatData() {
