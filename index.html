@@ -35,21 +35,21 @@
     <!-- Navigasi Tab Utama -->
     <div class="bg-emerald-900 p-1.5 rounded-xl flex gap-1.5 shadow">
       <button onclick="gantiHalaman('absensi')" id="menu-absensi" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 shadow">
-        👥 Daftar Hadir Peserta
+        👥 Daftar Hadir & Jalsah
       </button>
       <button onclick="gantiHalaman('admin')" id="menu-admin" class="flex-1 py-2 rounded-lg text-xs font-bold text-emerald-100 hover:bg-emerald-800">
         📋 Registrasi Administrasi
       </button>
     </div>
 
-    <!-- HALAMAN 1: ABSENSI PESERTA -->
+    <!-- HALAMAN 1: ABSENSI PESERTA & JALSAH -->
     <div id="halaman-absensi" class="space-y-5">
       <!-- Panel Input Khusus Petugas -->
       <section id="panel-petugas" class="hidden bg-white p-5 rounded-xl shadow-md border-l-4 border-emerald-600">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
           <div>
             <h2 class="font-bold text-emerald-900">Input Kehadiran Peserta</h2>
-            <p class="text-xs text-slate-500">1 Utusan & 1 Komisi yang sama, jabatan per orang</p>
+            <p class="text-xs text-slate-500">Centang Jalsah Ula / Tsani langsung di daftar bawah</p>
           </div>
           <button type="button" onclick="downloadPDF()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm transition shrink-0">
             📄 Download Rekap PDF
@@ -107,28 +107,47 @@
             </div>
           </div>
 
+          <!-- Pilihan Centang Langsung Jalsah Saat Input -->
+          <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-slate-700 bg-emerald-50/70 px-3 py-2 rounded-lg border border-emerald-100">
+            <span class="text-emerald-900">Langsung centang sesi ruang:</span>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="cek-ula-awal" class="w-4 h-4 accent-emerald-700"> Jalsah Ula
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="cek-tsani-awal" class="w-4 h-4 accent-emerald-700"> Jalsah Tsani
+            </label>
+          </div>
+
           <button type="submit" id="btn-simpan" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm transition">
             + Simpan ke Daftar Hadir
           </button>
         </form>
       </section>
-      <!-- Statistik Total & Per Komisi -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-emerald-800 text-white p-3.5 rounded-xl shadow-sm text-center">
-          <p class="text-2xl font-bold" id="total-hadir">0</p>
-          <p class="text-xs text-emerald-200 font-medium">Total Hadir</p>
+      <!-- Statistik Total, Jalsah & Per Komisi -->
+      <section class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+        <div class="bg-emerald-800 text-white p-3 rounded-xl shadow-sm text-center">
+          <p class="text-xl font-bold" id="total-hadir">0</p>
+          <p class="text-[11px] text-emerald-200 font-medium">Total</p>
         </div>
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
-          <p class="text-2xl font-bold text-slate-800" id="total-waqiiyah">0</p>
-          <p class="text-xs text-slate-600 font-semibold">Waqi'iyah</p>
+        <div class="bg-emerald-700 text-white p-3 rounded-xl shadow-sm text-center">
+          <p class="text-xl font-bold" id="total-ula">0</p>
+          <p class="text-[11px] text-emerald-100 font-medium">Jalsah Ula</p>
         </div>
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
-          <p class="text-2xl font-bold text-slate-800" id="total-maudluiyah">0</p>
-          <p class="text-xs text-slate-600 font-semibold">Maudlu'iyah</p>
+        <div class="bg-emerald-700 text-white p-3 rounded-xl shadow-sm text-center">
+          <p class="text-xl font-bold" id="total-tsani">0</p>
+          <p class="text-[11px] text-emerald-100 font-medium">Jalsah Tsani</p>
         </div>
-        <div class="bg-white p-3.5 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
-          <p class="text-2xl font-bold text-slate-800" id="total-qonuniyah">0</p>
-          <p class="text-xs text-slate-600 font-semibold">Qonuniyah</p>
+        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
+          <p class="text-xl font-bold text-slate-800" id="total-waqiiyah">0</p>
+          <p class="text-[11px] text-slate-600 font-semibold">Waqi'iyah</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
+          <p class="text-xl font-bold text-slate-800" id="total-maudluiyah">0</p>
+          <p class="text-[11px] text-slate-600 font-semibold">Maudlu'iyah</p>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
+          <p class="text-xl font-bold text-slate-800" id="total-qonuniyah">0</p>
+          <p class="text-[11px] text-slate-600 font-semibold">Qonuniyah</p>
         </div>
       </section>
 
@@ -143,10 +162,10 @@
         <input type="text" id="cari-nama" onkeyup="filterDaftar()" placeholder="Cari nama atau utusan..." class="w-full sm:w-64 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
       </section>
 
-      <!-- Daftar Kehadiran -->
+      <!-- Daftar Kehadiran & Checklist Jalsah -->
       <section class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="px-5 py-3 bg-slate-50 border-b flex justify-between items-center">
-          <h3 class="font-semibold text-sm text-slate-700">Daftar Delegasi & Peserta yang Sudah Rawuh</h3>
+          <h3 class="font-semibold text-sm text-slate-700">Daftar Peserta & Kehadiran Ruang (Jalsah)</h3>
           <span class="text-xs text-emerald-600 font-medium">● Live</span>
         </div>
         <div id="daftar-peserta" class="divide-y divide-slate-200">
@@ -197,7 +216,7 @@
   <div id="modal-login" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl">
       <h3 class="font-bold text-lg text-slate-800 mb-1">Akses Petugas Registrasi</h3>
-      <p class="text-xs text-slate-500 mb-4">Masukkan password panitia untuk menginput, mengedit & mencentang administrasi.</p>
+      <p class="text-xs text-slate-500 mb-4">Masukkan password panitia untuk menginput, mengedit & mencentang Jalsah.</p>
       <input type="password" id="input-password" placeholder="Masukkan password..." class="w-full px-3 py-2 border rounded-lg mb-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
       <p id="error-password" class="hidden text-xs text-red-600 mb-3">Password salah!</p>
       <div class="flex justify-end gap-2">
@@ -327,6 +346,8 @@
       if (!error && data) {
         semuaData = data;
         document.getElementById('total-hadir').innerText = semuaData.length;
+        document.getElementById('total-ula').innerText = semuaData.filter(d => d.jalsah_ula).length;
+        document.getElementById('total-tsani').innerText = semuaData.filter(d => d.jalsah_tsani).length;
         document.getElementById('total-waqiiyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Waqi')).length;
         document.getElementById('total-maudluiyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Maudlu')).length;
         document.getElementById('total-qonuniyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Qonun')).length;
@@ -375,21 +396,31 @@
           : `<span class="text-[11px] bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full font-semibold">1/2 org</span>`;
 
         const daftarNamaHTML = anggota.map((item, idx) => {
-          const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           const ket = item.keterangan || '';
           const badgeWarna = ket.includes('Waqi') ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ket.includes('Maudlu') ? 'bg-amber-50 text-amber-700 border-amber-200' : ket.includes('Qonun') ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-slate-50 text-slate-600 border-slate-200';
-          const tombolAksi = isPetugas ? `
-            <button onclick="bukaModalEdit(${item.id})" class="text-xs text-amber-600 hover:text-amber-800 ml-2 font-bold" title="Edit">✏️</button>
-            <button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-1.5 font-bold" title="Hapus">✕</button>` : '';
+          
+          const kontrolJalsah = isPetugas ? `
+            <label class="flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" ${item.jalsah_ula ? 'checked' : ''} onchange="ubahJalsah(${item.id}, 'jalsah_ula', this.checked)" class="accent-emerald-700"> Ula
+            </label>
+            <label class="flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer">
+              <input type="checkbox" ${item.jalsah_tsani ? 'checked' : ''} onchange="ubahJalsah(${item.id}, 'jalsah_tsani', this.checked)" class="accent-emerald-700"> Tsani
+            </label>
+            <button onclick="bukaModalEdit(${item.id})" class="text-xs text-amber-600 hover:text-amber-800 ml-1 font-bold" title="Edit">✏️</button>
+            <button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-1 font-bold" title="Hapus">✕</button>
+          ` : `
+            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.jalsah_ula ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">Ula ${item.jalsah_ula ? '✓' : '-'}</span>
+            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.jalsah_tsani ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">Tsani ${item.jalsah_tsani ? '✓' : '-'}</span>
+          `;
+
           return `
-            <div class="flex justify-between items-center py-1.5 border-t border-slate-100 first:border-t-0">
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 py-2 border-t border-slate-100 first:border-t-0">
               <div>
                 <p class="font-semibold text-slate-800 text-sm">${idx + 1}. ${item.nama}</p>
                 ${ket ? `<span class="inline-block text-[11px] border px-1.5 py-0.5 rounded mt-0.5 ${badgeWarna}">${ket}</span>` : ''}
               </div>
-              <div class="flex items-center shrink-0 ml-2">
-                <span class="text-[11px] text-slate-400">${jam} WIB</span>
-                ${tombolAksi}
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${kontrolJalsah}
               </div>
             </div>`;
         }).join('');
@@ -405,6 +436,14 @@
       }).join('');
     }
 
+    async function ubahJalsah(id, kolom, status) {
+      const target = semuaData.find(d => d.id === id);
+      if (target) target[kolom] = status;
+      document.getElementById('total-ula').innerText = semuaData.filter(d => d.jalsah_ula).length;
+      document.getElementById('total-tsani').innerText = semuaData.filter(d => d.jalsah_tsani).length;
+      await db.from('absensi_lbm').update({ [kolom]: status }).eq('id', id);
+    }
+
     document.getElementById('form-absen').addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('btn-simpan');
@@ -413,15 +452,17 @@
       const pilihUtusan = document.getElementById('pilih-utusan').value;
       const utusan = pilihUtusan === 'LAINNYA' ? document.getElementById('utusan-manual').value.trim() : pilihUtusan;
       const komisi = document.getElementById('komisi').value;
+      const jalsah_ula = document.getElementById('cek-ula-awal').checked;
+      const jalsah_tsani = document.getElementById('cek-tsani-awal').checked;
 
       const nama1 = document.getElementById('nama1').value.trim();
       const jab1 = document.getElementById('jabatan1').value === 'LAINNYA' ? document.getElementById('jabatan1-manual').value.trim() : document.getElementById('jabatan1').value;
-      const barisBaru = [{ nama: nama1, utusan, keterangan: jab1 ? `${komisi} • ${jab1}` : komisi }];
+      const barisBaru = [{ nama: nama1, utusan, keterangan: jab1 ? `${komisi} • ${jab1}` : komisi, jalsah_ula, jalsah_tsani }];
 
       const nama2 = document.getElementById('nama2').value.trim();
       if (nama2) {
         const jab2 = document.getElementById('jabatan2').value === 'LAINNYA' ? document.getElementById('jabatan2-manual').value.trim() : document.getElementById('jabatan2').value;
-        barisBaru.push({ nama: nama2, utusan, keterangan: jab2 ? `${komisi} • ${jab2}` : komisi });
+        barisBaru.push({ nama: nama2, utusan, keterangan: jab2 ? `${komisi} • ${jab2}` : komisi, jalsah_ula, jalsah_tsani });
       }
 
       const { error } = await db.from('absensi_lbm').insert(barisBaru);
@@ -540,27 +581,29 @@
 
       doc.setFontSize(13);
       doc.setFont(undefined, 'bold');
-      doc.text('DAFTAR HADIR BAHTSUL MASAIL SYURIYAH PWNU JAWA TIMUR', 105, 15, { align: 'center' });
+      doc.text('DAFTAR HADIR & JALSAH BAHTSUL MASAIL PWNU JAWA TIMUR', 105, 15, { align: 'center' });
       doc.setFontSize(10);
       doc.setFont(undefined, 'normal');
       doc.text("PP. Roudlotul Muta'allimin (Minggirsari) Kanigoro, Blitar • 12–13 Desember 2026", 105, 21, { align: 'center' });
       doc.setFontSize(9);
-      doc.text(`Total Peserta Hadir: ${semuaData.length} Orang`, 14, 28);
+      const jmlUla = semuaData.filter(d => d.jalsah_ula).length;
+      const jmlTsani = semuaData.filter(d => d.jalsah_tsani).length;
+      doc.text(`Total Peserta: ${semuaData.length} Org  |  Jalsah Ula: ${jmlUla} Org  |  Jalsah Tsani: ${jmlTsani} Org`, 14, 28);
 
       const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
       const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
       const barisHadir = dataUrut.map((item, i) => {
         const bagian = (item.keterangan || '').split(' • ');
-        const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        return [i + 1, item.nama, item.utusan, bagian[0] || '-', bagian[1] || '-', jam + ' WIB'];
+        return [i + 1, item.nama, item.utusan, bagian[0] || '-', bagian[1] || '-', item.jalsah_ula ? 'YA' : '-', item.jalsah_tsani ? 'YA' : '-'];
       });
 
       doc.autoTable({
         startY: 31,
-        head: [['No', 'Nama Lengkap & Gelar', 'Utusan', 'Komisi / Status', 'Jabatan', 'Waktu']],
+        head: [['No', 'Nama Lengkap & Gelar', 'Utusan', 'Komisi', 'Jabatan', 'Ula', 'Tsani']],
         body: barisHadir,
         styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: [6, 95, 70] }
+        headStyles: { fillColor: [6, 95, 70] },
+        columnStyles: { 5: { halign: 'center' }, 6: { halign: 'center' } }
       });
 
       doc.addPage();
