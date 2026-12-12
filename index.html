@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Daftar Hadir - LBM PWNU Jawa Timur</title>
+  <title>Daftar Hadir - Bahtsul Masail PWNU Jatim</title>
   <script>
     document.write('<scr' + 'ipt src="https://cdn.' + 'tailwindcss.com"></scr' + 'ipt>');
     document.write('<scr' + 'ipt src="https://cdn.jsdelivr.' + 'net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
@@ -13,14 +13,14 @@
 
   <!-- Header -->
   <header class="bg-emerald-800 text-white shadow-md">
-    <div class="max-w-3xl mx-auto px-4 py-5 flex justify-between items-center">
+    <div class="max-w-3xl mx-auto px-4 py-5 flex justify-between items-start gap-3">
       <div>
-        <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Lembaga Bahtsul Masail</p>
-        <h1 class="text-xl sm:text-2xl font-bold">PWNU Jawa Timur</h1>
-        <p class="text-xs text-emerald-100 mt-1" id="tanggal-hari-ini"></p>
+        <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Bahtsul Masail Syuriyah PWNU Jawa Timur</p>
+        <h1 class="text-lg sm:text-xl font-bold leading-snug mt-0.5">PP. Roudlotul Muta'allimin (Minggirsari)</h1>
+        <p class="text-xs text-emerald-100 mt-1">Kanigoro, Blitar • 03–04 Rajab 1448 H / 12–13 Desember 2026</p>
       </div>
-      <button id="btn-petugas" onclick="toggleLoginModal()" class="bg-emerald-700 hover:bg-emerald-600 text-xs px-3 py-2 rounded-lg border border-emerald-500 transition">
-        🔒 Mode Petugas
+      <button id="btn-petugas" onclick="toggleLoginModal()" class="shrink-0 bg-emerald-700 hover:bg-emerald-600 text-xs px-3 py-2 rounded-lg border border-emerald-500 transition">
+        🔒 Petugas
       </button>
     </div>
   </header>
@@ -34,42 +34,47 @@
           <h2 class="font-bold text-emerald-900">Input Kehadiran (Petugas)</h2>
           <p class="text-xs text-slate-500">Kuota standar: 2 orang per delegasi</p>
         </div>
-        <button onclick="logoutPetugas()" class="text-xs text-red-600 hover:underline">Keluar Mode Petugas</button>
+        <button onclick="logoutPetugas()" class="text-xs text-red-600 hover:underline">Keluar</button>
       </div>
       
       <form id="form-absen" class="space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar *</label>
-            <input type="text" id="nama" required placeholder="Contoh: KH. Ahmad Fauzi" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Utusan (PCNU / Pesantren) *</label>
-            <input type="text" id="utusan" required placeholder="Contoh: PCNU Kab. Blitar" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-          </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar *</label>
+          <input type="text" id="nama" required placeholder="Contoh: KH. Ahmad Fauzi" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
         </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Komisi / Peran *</label>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Pilih Utusan (PCNU / Pesantren) *</label>
+            <select id="pilih-utusan" onchange="cekUtusanLain()" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Komisi / Peran *</label>
             <select id="komisi" required class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
-              <option value="Komisi A">Komisi A</option>
-              <option value="Komisi B">Komisi B</option>
-              <option value="Komisi C">Komisi C</option>
+              <option value="Komisi Waqi'iyah">Komisi Waqi'iyah</option>
+              <option value="Komisi Maudlu'iyah">Komisi Maudlu'iyah</option>
+              <option value="Komisi Qonuniyah">Komisi Qonuniyah</option>
               <option value="Mushohhih / Perumus">Mushohhih / Perumus</option>
-              <option value="Panitia / Undangan">Panitia / Undangan</option>
+              <option value="PWNU / Panitia">PWNU / Panitia</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan Tambahan (Opsional)</label>
-            <input type="text" id="catatan" placeholder="Contoh: Delegasi ke-1 / Ketua LBM" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-          </div>
         </div>
+
+        <div id="wadah-utusan-manual" class="hidden">
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Tulis Nama MWCNU / Lembaga / Instansi *</label>
+          <input type="text" id="utusan-manual" placeholder="Contoh: MWCNU Kanigoro" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="catatan" placeholder="Contoh: Ketua LBM / Sekretaris" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+        </div>
+
         <button type="submit" id="btn-simpan" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm transition">
           + Simpan ke Daftar Hadir
         </button>
       </form>
     </section>
-
     <!-- Statistik Total & Per Komisi -->
     <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
       <div class="bg-emerald-800 text-white p-3.5 rounded-xl shadow-sm text-center">
@@ -77,26 +82,26 @@
         <p class="text-xs text-emerald-200 font-medium">Total Hadir</p>
       </div>
       <div class="bg-white p-3.5 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
-        <p class="text-2xl font-bold text-slate-800" id="total-komisi-a">0</p>
-        <p class="text-xs text-slate-500 font-semibold">Komisi A</p>
+        <p class="text-2xl font-bold text-slate-800" id="total-waqiiyah">0</p>
+        <p class="text-xs text-slate-600 font-semibold">Waqi'iyah</p>
       </div>
       <div class="bg-white p-3.5 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
-        <p class="text-2xl font-bold text-slate-800" id="total-komisi-b">0</p>
-        <p class="text-xs text-slate-500 font-semibold">Komisi B</p>
+        <p class="text-2xl font-bold text-slate-800" id="total-maudluiyah">0</p>
+        <p class="text-xs text-slate-600 font-semibold">Maudlu'iyah</p>
       </div>
       <div class="bg-white p-3.5 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
-        <p class="text-2xl font-bold text-slate-800" id="total-komisi-c">0</p>
-        <p class="text-xs text-slate-500 font-semibold">Komisi C</p>
+        <p class="text-2xl font-bold text-slate-800" id="total-qonuniyah">0</p>
+        <p class="text-xs text-slate-600 font-semibold">Qonuniyah</p>
       </div>
     </section>
 
     <!-- Filter Komisi & Pencarian -->
     <section class="bg-white p-3.5 rounded-xl shadow-sm flex flex-col sm:flex-row justify-between items-center gap-3">
       <div class="flex gap-1.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
-        <button onclick="setFilterKomisi('SEMUA')" id="tab-SEMUA" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white">Semua</button>
-        <button onclick="setFilterKomisi('Komisi A')" id="tab-Komisi A" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Komisi A</button>
-        <button onclick="setFilterKomisi('Komisi B')" id="tab-Komisi B" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Komisi B</button>
-        <button onclick="setFilterKomisi('Komisi C')" id="tab-Komisi C" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200">Komisi C</button>
+        <button onclick="setFilterKomisi('SEMUA')" id="tab-SEMUA" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white shrink-0">Semua</button>
+        <button onclick="setFilterKomisi('Waqi')" id="tab-Waqi" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Waqi'iyah</button>
+        <button onclick="setFilterKomisi('Maudlu')" id="tab-Maudlu" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Maudlu'iyah</button>
+        <button onclick="setFilterKomisi('Qonun')" id="tab-Qonun" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0">Qonuniyah</button>
       </div>
       <input type="text" id="cari-nama" onkeyup="filterDaftar()" placeholder="Cari nama atau utusan..." class="w-full sm:w-64 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
     </section>
@@ -127,7 +132,6 @@
       </div>
     </div>
   </div>
-
   <script>
     const SUPABASE_URL = 'https://' + 'dliyiauwdjiceqtkheaj' + '.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_oaUEMQBiBnVrNhNPOLSbwQ_WAn2m9pw';
@@ -136,24 +140,31 @@
     let semuaData = [];
     let filterKomisiAktif = 'SEMUA';
 
-    document.getElementById('tanggal-hari-ini').innerText = new Date().toLocaleDateString('id-ID', {
-      weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
-    });
+    const daftarPCNU = ["Kota Surabaya","Kab. Sidoarjo","Kab. Gresik","Kab. Mojokerto","Kota Mojokerto","Kab. Jombang","Kab. Nganjuk","Kab. Kediri","Kota Kediri","Kab. Blitar","Kota Blitar","Kab. Tulungagung","Kab. Trenggalek","Kab. Pacitan","Kab. Ponorogo","Kab. Ngawi","Kab. Madiun","Kota Madiun","Kab. Magetan","Kab. Tuban","Kab. Bojonegoro","Kab. Lamongan","Kab. Malang","Kota Malang","Kota Batu","Kab. Lumajang","Kab. Jember","Kencong","Kab. Banyuwangi","Kab. Probolinggo","Kota Probolinggo","Kraksaan","Kab. Bondowoso","Kab. Situbondo","Kab. Pasuruan","Kota Pasuruan","Bangil","Kab. Bangkalan","Kab. Pamekasan","Kab. Sampang","Kab. Sumenep","Bawean","Kangean","Masalembu","Babat"];
+    const daftarPP = ["PP. Besuk Pasuruan","PP. Nurul Cholil Bangkalan","PP. Lirboyo Induk Kediri","PP. Sunan Drajat Lamongan","PP. Al Falah Ploso Kediri","PP. Langitan Tuban"];
 
-    if (localStorage.getItem('petugas_lbm') === 'true') {
-      aktifkanModePetugas();
+    const selUtusan = document.getElementById('pilih-utusan');
+    selUtusan.innerHTML =
+      '<optgroup label="A. PCNU Se-Jawa Timur">' + daftarPCNU.map((p, i) => `<option value="PCNU ${p}">${i+1}. PCNU ${p}</option>`).join('') + '</optgroup>' +
+      '<optgroup label="B. Pondok Pesantren">' + daftarPP.map(p => `<option value="${p}">${p}</option>`).join('') + '</optgroup>' +
+      '<optgroup label="C. Lainnya"><option value="LAINNYA">Ketik Manual (MWCNU / Tamu / Panitia)...</option></optgroup>';
+
+    if (localStorage.getItem('petugas_lbm') === 'true') aktifkanModePetugas();
+
+    function cekUtusanLain() {
+      const isLain = document.getElementById('pilih-utusan').value === 'LAINNYA';
+      document.getElementById('wadah-utusan-manual').classList.toggle('hidden', !isLain);
+      document.getElementById('utusan-manual').required = isLain;
     }
 
     function toggleLoginModal() {
-      const modal = document.getElementById('modal-login');
-      modal.classList.toggle('hidden');
+      document.getElementById('modal-login').classList.toggle('hidden');
       document.getElementById('input-password').value = '';
       document.getElementById('error-password').classList.add('hidden');
     }
 
     function cekPassword() {
-      const pass = document.getElementById('input-password').value;
-      if (pass === PASSWORD_PETUGAS) {
+      if (document.getElementById('input-password').value === PASSWORD_PETUGAS) {
         localStorage.setItem('petugas_lbm', 'true');
         aktifkanModePetugas();
         toggleLoginModal();
@@ -165,8 +176,9 @@
 
     function aktifkanModePetugas() {
       document.getElementById('panel-petugas').classList.remove('hidden');
-      document.getElementById('btn-petugas').innerText = '✅ Petugas Aktif';
-      document.getElementById('btn-petugas').onclick = null;
+      const btn = document.getElementById('btn-petugas');
+      btn.innerText = '✅ Petugas';
+      btn.onclick = null;
     }
 
     function logoutPetugas() {
@@ -175,77 +187,58 @@
     }
 
     async function muatData() {
-      const { data, error } = await db
-        .from('absensi_lbm')
-        .select('*')
-        .order('created_at', { ascending: false });
-
+      const { data, error } = await db.from('absensi_lbm').select('*').order('created_at', { ascending: false });
       if (!error && data) {
         semuaData = data;
-        updateStatistik();
+        document.getElementById('total-hadir').innerText = semuaData.length;
+        document.getElementById('total-waqiiyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Waqi')).length;
+        document.getElementById('total-maudluiyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Maudlu')).length;
+        document.getElementById('total-qonuniyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Qonun')).length;
         filterDaftar();
       }
     }
 
-    function updateStatistik() {
-      document.getElementById('total-hadir').innerText = semuaData.length;
-      document.getElementById('total-komisi-a').innerText = semuaData.filter(d => (d.keterangan || '').startsWith('Komisi A')).length;
-      document.getElementById('total-komisi-b').innerText = semuaData.filter(d => (d.keterangan || '').startsWith('Komisi B')).length;
-      document.getElementById('total-komisi-c').innerText = semuaData.filter(d => (d.keterangan || '').startsWith('Komisi C')).length;
-    }
-
-    function setFilterKomisi(komisi) {
-      filterKomisiAktif = komisi;
-      ['SEMUA', 'Komisi A', 'Komisi B', 'Komisi C'].forEach(k => {
-        const btn = document.getElementById('tab-' + k);
-        if (k === komisi) {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white';
-        } else {
-          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
-        }
+    function setFilterKomisi(kode) {
+      filterKomisiAktif = kode;
+      ['SEMUA', 'Waqi', 'Maudlu', 'Qonun'].forEach(k => {
+        document.getElementById('tab-' + k).className = k === kode
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white shrink-0'
+          : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0';
       });
       filterDaftar();
     }
 
     function filterDaftar() {
       const kata = document.getElementById('cari-nama').value.toLowerCase();
-      const hasil = semuaData.filter(item => {
-        const cocokTeks = item.nama.toLowerCase().includes(kata) || item.utusan.toLowerCase().includes(kata);
-        const cocokKomisi = filterKomisiAktif === 'SEMUA' || (item.keterangan || '').startsWith(filterKomisiAktif);
-        return cocokTeks && cocokKomisi;
-      });
+      const hasil = semuaData.filter(item =>
+        (item.nama.toLowerCase().includes(kata) || item.utusan.toLowerCase().includes(kata)) &&
+        (filterKomisiAktif === 'SEMUA' || (item.keterangan || '').includes(filterKomisiAktif))
+      );
       renderDaftar(hasil);
     }
 
     function renderDaftar(data) {
       const wadah = document.getElementById('daftar-peserta');
-
       if (data.length === 0) {
         wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Belum ada data kehadiran pada kategori ini.</p>';
         return;
       }
 
-      // Hitung jumlah orang per utusan untuk penanda kuota 2 orang
       const hitungUtusan = {};
       semuaData.forEach(d => {
         const key = d.utusan.trim().toLowerCase();
         hitungUtusan[key] = (hitungUtusan[key] || 0) + 1;
       });
 
-      wadah.innerHTML = data.map((item) => {
+      const isPetugas = localStorage.getItem('petugas_lbm') === 'true';
+      wadah.innerHTML = data.map(item => {
         const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        const isPetugas = localStorage.getItem('petugas_lbm') === 'true';
-        const tombolHapus = isPetugas ? `<button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-2" title="Hapus">✕</button>` : '';
-        
+        const tombolHapus = isPetugas ? `<button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-2">✕</button>` : '';
         const ket = item.keterangan || '';
-        let badgeWarna = 'bg-slate-100 text-slate-700';
-        if (ket.startsWith('Komisi A')) badgeWarna = 'bg-emerald-100 text-emerald-800';
-        else if (ket.startsWith('Komisi B')) badgeWarna = 'bg-amber-100 text-amber-800';
-        else if (ket.startsWith('Komisi C')) badgeWarna = 'bg-sky-100 text-sky-800';
-
-        const jmlDelegasi = hitungUtusan[item.utusan.trim().toLowerCase()] || 1;
-        const badgeKuota = jmlDelegasi >= 2 
-          ? `<span class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded ml-1">Lengkap (${jmlDelegasi} org)</span>`
+        const badgeWarna = ket.includes('Waqi') ? 'bg-emerald-100 text-emerald-800' : ket.includes('Maudlu') ? 'bg-amber-100 text-amber-800' : ket.includes('Qonun') ? 'bg-sky-100 text-sky-800' : 'bg-slate-100 text-slate-700';
+        const jml = hitungUtusan[item.utusan.trim().toLowerCase()] || 1;
+        const badgeKuota = jml >= 2
+          ? `<span class="text-[11px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-1.5 py-0.5 rounded ml-1">Lengkap (${jml} org)</span>`
           : `<span class="text-[11px] bg-orange-50 text-orange-700 border border-orange-200 px-1.5 py-0.5 rounded ml-1">1/2 org</span>`;
 
         return `
@@ -262,8 +255,7 @@
               <span class="text-xs bg-slate-100 text-slate-600 px-2 py-1 rounded">${jam} WIB</span>
               ${tombolHapus}
             </div>
-          </div>
-        `;
+          </div>`;
       }).join('');
     }
 
@@ -274,7 +266,8 @@
       btn.innerText = 'Menyimpan...';
 
       const nama = document.getElementById('nama').value.trim();
-      const utusan = document.getElementById('utusan').value.trim();
+      const pilihUtusan = document.getElementById('pilih-utusan').value;
+      const utusan = pilihUtusan === 'LAINNYA' ? document.getElementById('utusan-manual').value.trim() : pilihUtusan;
       const komisi = document.getElementById('komisi').value;
       const catatan = document.getElementById('catatan').value.trim();
       const keterangan = catatan ? `${komisi} • ${catatan}` : komisi;
@@ -302,9 +295,7 @@
     }
 
     db.channel('realtime-absensi')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'absensi_lbm' }, () => {
-        muatData();
-      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'absensi_lbm' }, () => muatData())
       .subscribe();
 
     muatData();
