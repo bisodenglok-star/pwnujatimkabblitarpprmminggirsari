@@ -376,10 +376,12 @@
       await db.from('administrasi_pcnu').upsert(sekarang, { onConflict: 'pcnu' });
     }
 
-    db.channel('realtime-semua')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'absensi_lbm' }, () => muatData())
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'administrasi_pcnu' }, () => muatDataAdmin())
-      .subscribe();
+    setInterval(() => {
+      muatData();
+      if (!document.getElementById('halaman-admin').classList.contains('hidden')) {
+        muatDataAdmin();
+      }
+    }, 5000);
 
     muatData();
   </script>
