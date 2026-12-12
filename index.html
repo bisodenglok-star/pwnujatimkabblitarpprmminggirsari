@@ -7,6 +7,8 @@
   <script>
     document.write('<scr' + 'ipt src="https://cdn.' + 'tailwindcss.com"></scr' + 'ipt>');
     document.write('<scr' + 'ipt src="https://cdn.jsdelivr.' + 'net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></scr' + 'ipt>');
   </script>
 </head>
 <body class="bg-emerald-50 min-h-screen text-slate-800 font-sans">
@@ -44,12 +46,16 @@
     <div id="halaman-absensi" class="space-y-5">
       <!-- Panel Input Khusus Petugas -->
       <section id="panel-petugas" class="hidden bg-white p-5 rounded-xl shadow-md border-l-4 border-emerald-600">
-        <div class="mb-3">
-          <h2 class="font-bold text-emerald-900">Input Kehadiran Peserta</h2>
-          <p class="text-xs text-slate-500">1 Utusan & 1 Komisi yang sama, jabatan per orang</p>
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
+          <div>
+            <h2 class="font-bold text-emerald-900">Input Kehadiran Peserta</h2>
+            <p class="text-xs text-slate-500">1 Utusan & 1 Komisi yang sama, jabatan per orang</p>
+          </div>
+          <button type="button" onclick="downloadPDF()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm transition shrink-0">
+            📄 Download Rekap PDF
+          </button>
         </div>
         <form id="form-absen" class="space-y-3">
-          <!-- Baris 1: Utusan & Komisi -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Utusan (PCNU / PP) *</label>
@@ -69,7 +75,6 @@
             </div>
           </div>
 
-          <!-- Baris 2: Peserta 1 + Jabatan 1 -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peserta 1 *</label>
@@ -86,7 +91,6 @@
             </div>
           </div>
 
-          <!-- Baris 3: Peserta 2 + Jabatan 2 (Opsional) -->
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="sm:col-span-2">
               <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peserta 2 (Opsional)</label>
@@ -170,7 +174,7 @@
         </div>
       </div>
 
-            <div class="overflow-auto max-h-[72vh]">
+      <div class="overflow-auto max-h-[72vh]">
         <table class="w-full text-left border-collapse text-xs">
           <thead class="sticky top-0 z-10 bg-emerald-100 text-emerald-950 font-bold shadow-sm">
             <tr>
@@ -434,6 +438,7 @@
         alert('Gagal menyimpan: ' + error.message);
       }
     });
+
     function bukaModalEdit(id) {
       const item = semuaData.find(d => d.id === id);
       if (!item) return;
@@ -466,7 +471,6 @@
     async function hapusData(id) {
       if (confirm('Hapus nama ini dari daftar hadir?')) { await db.from('absensi_lbm').delete().eq('id', id); muatData(); }
     }
-
     async function tambahDelegasiBaru() {
       const input = document.getElementById('input-delegasi-baru');
       const nama = input.value.trim();
@@ -526,6 +530,67 @@
       dataAdmin[pcnu] = sekarang;
       renderTabelAdmin();
       await db.from('administrasi_pcnu').upsert(sekarang, { onConflict: 'pcnu' });
+    }
+
+    async function downloadPDF() {
+      await muatData();
+      await muatDataAdmin();
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF('p', 'mm', 'a4');
+
+      doc.setFontSize(13);
+      doc.setFont(undefined, 'bold');
+      doc.text('DAFTAR HADIR BAHTSUL MASAIL SYURIYAH PWNU JAWA TIMUR', 105, 15, { align: 'center' });
+      doc.setFontSize(10);
+      doc.setFont(undefined, 'normal');
+      doc.text("PP. Roudlotul Muta'allimin (Minggirsari) Kanigoro, Blitar • 12–13 Desember 2026", 105, 21, { align: 'center' });
+      doc.setFontSize(9);
+      doc.text(`Total Peserta Hadir: ${semuaData.length} Orang`, 14, 28);
+
+      const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
+      const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
+      const barisHadir = dataUrut.map((item, i) => {
+        const bagian = (item.keterangan || '').split(' • ');
+        const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        return [i + 1, item.nama, item.utusan, bagian[0] || '-', bagian[1] || '-', jam + ' WIB'];
+      });
+
+      doc.autoTable({
+        startY: 31,
+        head: [['No', 'Nama Lengkap & Gelar', 'Utusan', 'Komisi / Status', 'Jabatan', 'Waktu']],
+        body: barisHadir,
+        styles: { fontSize: 8, cellPadding: 2 },
+        headStyles: { fillColor: [6, 95, 70] }
+      });
+
+      doc.addPage();
+      doc.setFontSize(13);
+      doc.setFont(undefined, 'bold');
+      doc.text('REKAP REGISTRASI ADMINISTRASI DELEGASI', 105, 15, { align: 'center' });
+      doc.setFontSize(10);
+      doc.setFont(undefined, 'normal');
+      doc.text("Bahtsul Masail Syuriyah PWNU Jawa Timur • PP. Roudlotul Muta'allimin Blitar", 105, 21, { align: 'center' });
+
+      const semuaDelegasi = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
+      Object.keys(dataAdmin).forEach(u => {
+        if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u);
+      });
+
+      const barisAdmin = semuaDelegasi.map((nama, i) => {
+        const r = dataAdmin[nama] || {};
+        return [i + 1, nama, r.mandat ? 'YA' : '-', r.ibarat ? 'YA' : '-', r.uang_reg ? 'YA' : '-', r.petugas || '-'];
+      });
+
+      doc.autoTable({
+        startY: 27,
+        head: [['No', 'Delegasi (PCNU / Pesantren / Lainnya)', 'Mandat', 'Ibarat', 'Uang Reg', 'Petugas']],
+        body: barisAdmin,
+        styles: { fontSize: 8, cellPadding: 2 },
+        headStyles: { fillColor: [6, 95, 70] },
+        columnStyles: { 2: { halign: 'center' }, 3: { halign: 'center' }, 4: { halign: 'center' } }
+      });
+
+      doc.save('Laporan-Bahtsul-Masail-PWNU-Jatim.pdf');
     }
 
     setInterval(() => {
