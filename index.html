@@ -137,17 +137,20 @@
           <p class="text-xl font-bold" id="total-tsani">0</p>
           <p class="text-[11px] text-emerald-100 font-medium">Jalsah Tsani</p>
         </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
+                <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-emerald-500 text-center">
           <p class="text-xl font-bold text-slate-800" id="total-waqiiyah">0</p>
-          <p class="text-[11px] text-slate-600 font-semibold">Waqi'iyah</p>
+          <p class="text-[11px] text-slate-700 font-bold">Waqi'iyah</p>
+          <p class="text-[10px] text-emerald-700 font-semibold mt-0.5" id="rincian-waqiiyah">Ula: 0 | Tsani: 0</p>
         </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
           <p class="text-xl font-bold text-slate-800" id="total-maudluiyah">0</p>
-          <p class="text-[11px] text-slate-600 font-semibold">Maudlu'iyah</p>
+          <p class="text-[11px] text-slate-700 font-bold">Maudlu'iyah</p>
+          <p class="text-[10px] text-amber-700 font-semibold mt-0.5" id="rincian-maudluiyah">Ula: 0 | Tsani: 0</p>
         </div>
-        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
           <p class="text-xl font-bold text-slate-800" id="total-qonuniyah">0</p>
-          <p class="text-[11px] text-slate-600 font-semibold">Qonuniyah</p>
+          <p class="text-[11px] text-slate-700 font-bold">Qonuniyah</p>
+          <p class="text-[10px] text-sky-700 font-semibold mt-0.5" id="rincian-qonuniyah">Ula: 0 | Tsani: 0</p>
         </div>
       </section>
 
@@ -341,16 +344,29 @@
       if (!isAbsen) muatDataAdmin();
     }
 
+        function hitungStatistikSemua() {
+      document.getElementById('total-hadir').innerText = semuaData.length;
+      document.getElementById('total-ula').innerText = semuaData.filter(d => d.jalsah_ula).length;
+      document.getElementById('total-tsani').innerText = semuaData.filter(d => d.jalsah_tsani).length;
+
+      const listWaqi = semuaData.filter(d => (d.keterangan || '').includes('Waqi'));
+      document.getElementById('total-waqiiyah').innerText = listWaqi.length;
+      document.getElementById('rincian-waqiiyah').innerText = `Ula: ${listWaqi.filter(d => d.jalsah_ula).length} | Tsani: ${listWaqi.filter(d => d.jalsah_tsani).length}`;
+
+      const listMaudlu = semuaData.filter(d => (d.keterangan || '').includes('Maudlu'));
+      document.getElementById('total-maudluiyah').innerText = listMaudlu.length;
+      document.getElementById('rincian-maudluiyah').innerText = `Ula: ${listMaudlu.filter(d => d.jalsah_ula).length} | Tsani: ${listMaudlu.filter(d => d.jalsah_tsani).length}`;
+
+      const listQonun = semuaData.filter(d => (d.keterangan || '').includes('Qonun'));
+      document.getElementById('total-qonuniyah').innerText = listQonun.length;
+      document.getElementById('rincian-qonuniyah').innerText = `Ula: ${listQonun.filter(d => d.jalsah_ula).length} | Tsani: ${listQonun.filter(d => d.jalsah_tsani).length}`;
+    }
+
     async function muatData() {
       const { data, error } = await db.from('absensi_lbm').select('*').order('created_at', { ascending: false });
       if (!error && data) {
         semuaData = data;
-        document.getElementById('total-hadir').innerText = semuaData.length;
-        document.getElementById('total-ula').innerText = semuaData.filter(d => d.jalsah_ula).length;
-        document.getElementById('total-tsani').innerText = semuaData.filter(d => d.jalsah_tsani).length;
-        document.getElementById('total-waqiiyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Waqi')).length;
-        document.getElementById('total-maudluiyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Maudlu')).length;
-        document.getElementById('total-qonuniyah').innerText = semuaData.filter(d => (d.keterangan || '').includes('Qonun')).length;
+        hitungStatistikSemua();
         filterDaftar();
       }
     }
@@ -439,8 +455,7 @@
     async function ubahJalsah(id, kolom, status) {
       const target = semuaData.find(d => d.id === id);
       if (target) target[kolom] = status;
-      document.getElementById('total-ula').innerText = semuaData.filter(d => d.jalsah_ula).length;
-      document.getElementById('total-tsani').innerText = semuaData.filter(d => d.jalsah_tsani).length;
+            hitungStatistikSemua();
       await db.from('absensi_lbm').update({ [kolom]: status }).eq('id', id);
     }
 
