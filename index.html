@@ -44,26 +44,17 @@
     <div id="halaman-absensi" class="space-y-5">
       <!-- Panel Input Khusus Petugas -->
       <section id="panel-petugas" class="hidden bg-white p-5 rounded-xl shadow-md border-l-4 border-emerald-600">
-        <div class="mb-4">
+        <div class="mb-3">
           <h2 class="font-bold text-emerald-900">Input Kehadiran Peserta</h2>
-          <p class="text-xs text-slate-500">Bisa langsung isi 2 nama sekaligus untuk 1 delegasi</p>
+          <p class="text-xs text-slate-500">1 Utusan & 1 Komisi yang sama, jabatan per orang</p>
         </div>
         <form id="form-absen" class="space-y-3">
+          <!-- Baris 1: Utusan & Komisi -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peserta 1 *</label>
-              <input type="text" id="nama1" required placeholder="Contoh: KH. Ahmad Fauzi" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peserta 2 (Opsional)</label>
-              <input type="text" id="nama2" placeholder="Kosongkan jika baru 1 orang" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Utusan (PCNU / PP) *</label>
               <select id="pilih-utusan" onchange="cekUtusanLain()" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white"></select>
+              <input type="text" id="utusan-manual" placeholder="Tulis Nama MWCNU / Lembaga..." class="hidden w-full mt-2 px-3 py-2 border rounded-lg text-sm">
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">Komisi / Status *</label>
@@ -76,24 +67,40 @@
                 <option value="PWNU / Panitia">PWNU / Panitia</option>
               </select>
             </div>
+          </div>
+
+          <!-- Baris 2: Peserta 1 + Jabatan 1 -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peserta 1 *</label>
+              <input type="text" id="nama1" required placeholder="Contoh: KH. Ahmad Fauzi" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan *</label>
-              <select id="pilih-jabatan" onchange="cekJabatanLain()" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm bg-white">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan 1 *</label>
+              <select id="jabatan1" onchange="toggleLain('jabatan1','jabatan1-manual')" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
                 <option value="Syuriah">Syuriah</option>
                 <option value="LBM">LBM</option>
-                <option value="LAINNYA">Lainnya (Ketik Manual)...</option>
+                <option value="LAINNYA">Lainnya...</option>
               </select>
+              <input type="text" id="jabatan1-manual" placeholder="Tulis jabatan 1..." class="hidden w-full mt-1.5 px-2.5 py-1.5 border rounded-lg text-xs">
             </div>
           </div>
 
-          <div id="wadah-utusan-manual" class="hidden">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Tulis Nama MWCNU / Lembaga *</label>
-            <input type="text" id="utusan-manual" placeholder="Contoh: MWCNU Kanigoro" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-          </div>
-
-          <div id="wadah-jabatan-manual" class="hidden">
-            <label class="block text-xs font-semibold text-slate-600 mb-1">Tulis Jabatan Lainnya *</label>
-            <input type="text" id="jabatan-manual" placeholder="Contoh: Tanfidziyah / Katib / Sekretaris" class="w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+          <!-- Baris 3: Peserta 2 + Jabatan 2 (Opsional) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Peserta 2 (Opsional)</label>
+              <input type="text" id="nama2" placeholder="Kosongkan jika baru 1 orang" class="w-full px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan 2</label>
+              <select id="jabatan2" onchange="toggleLain('jabatan2','jabatan2-manual')" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+                <option value="Syuriah">Syuriah</option>
+                <option value="LBM" selected>LBM</option>
+                <option value="LAINNYA">Lainnya...</option>
+              </select>
+              <input type="text" id="jabatan2-manual" placeholder="Tulis jabatan 2..." class="hidden w-full mt-1.5 px-2.5 py-1.5 border rounded-lg text-xs">
+            </div>
           </div>
 
           <button type="submit" id="btn-simpan" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-2.5 rounded-lg text-sm transition">
@@ -132,7 +139,7 @@
         <input type="text" id="cari-nama" onkeyup="filterDaftar()" placeholder="Cari nama atau utusan..." class="w-full sm:w-64 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
       </section>
 
-      <!-- Daftar Kehadiran (Dikelompokkan per Utusan) -->
+      <!-- Daftar Kehadiran -->
       <section class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="px-5 py-3 bg-slate-50 border-b flex justify-between items-center">
           <h3 class="font-semibold text-sm text-slate-700">Daftar Delegasi & Peserta yang Sudah Rawuh</h3>
@@ -144,7 +151,7 @@
       </section>
     </div>
 
-    <!-- HALAMAN 2: REGISTRASI ADMINISTRASI (PUBLIK LIHAT, PETUGAS EDIT & TAMBAH) -->
+    <!-- HALAMAN 2: REGISTRASI ADMINISTRASI -->
     <section id="halaman-admin" class="hidden bg-white rounded-xl shadow-md overflow-hidden">
       <div class="p-4 bg-emerald-900 text-white space-y-3">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
@@ -155,7 +162,6 @@
           <input type="text" id="cari-pcnu" onkeyup="renderTabelAdmin()" placeholder="Cari PCNU / PP / Utusan..." class="w-full sm:w-52 px-3 py-1.5 rounded-lg text-xs text-slate-800 focus:outline-none">
         </div>
 
-        <!-- Form Tambah Delegasi Baru Khusus Petugas (Alur Administrasi Dulu) -->
         <div id="box-tambah-delegasi" class="hidden pt-2 border-t border-emerald-800 flex gap-2">
           <input type="text" id="input-delegasi-baru" placeholder="Tambah delegasi luar daftar (misal: MWCNU / PP Lain)..." class="flex-1 px-3 py-1.5 rounded-lg text-xs text-slate-800 focus:outline-none">
           <button onclick="tambahDelegasiBaru()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-3 py-1.5 rounded-lg text-xs shrink-0 transition">
@@ -187,12 +193,47 @@
   <div id="modal-login" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl">
       <h3 class="font-bold text-lg text-slate-800 mb-1">Akses Petugas Registrasi</h3>
-      <p class="text-xs text-slate-500 mb-4">Masukkan password panitia untuk menginput data & mencentang administrasi.</p>
+      <p class="text-xs text-slate-500 mb-4">Masukkan password panitia untuk menginput, mengedit & mencentang administrasi.</p>
       <input type="password" id="input-password" placeholder="Masukkan password..." class="w-full px-3 py-2 border rounded-lg mb-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
       <p id="error-password" class="hidden text-xs text-red-600 mb-3">Password salah!</p>
       <div class="flex justify-end gap-2">
         <button onclick="toggleLoginModal()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
         <button onclick="cekPassword()" class="px-4 py-2 text-xs bg-emerald-700 text-white font-semibold rounded-lg hover:bg-emerald-800">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Edit Peserta -->
+  <div id="modal-edit" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl space-y-3">
+      <h3 class="font-bold text-base text-slate-800">Edit Data Peserta</h3>
+      <input type="hidden" id="edit-id">
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar</label>
+        <input type="text" id="edit-nama" class="w-full px-3 py-2 border rounded-lg text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Utusan</label>
+        <input type="text" id="edit-utusan" class="w-full px-3 py-2 border rounded-lg text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Komisi / Status</label>
+        <select id="edit-komisi" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
+          <option value="Komisi Waqi'iyah">Komisi Waqi'iyah</option>
+          <option value="Komisi Maudlu'iyah">Komisi Maudlu'iyah</option>
+          <option value="Komisi Qonuniyah">Komisi Qonuniyah</option>
+          <option value="Registrasi Awal">Belum Masuk Komisi (Registrasi Awal)</option>
+          <option value="Mushohhih / Perumus">Mushohhih / Perumus</option>
+          <option value="PWNU / Panitia">PWNU / Panitia</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
+        <input type="text" id="edit-jabatan" placeholder="Syuriah / LBM / lainnya..." class="w-full px-3 py-2 border rounded-lg text-sm">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="tutupModalEdit()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
+        <button onclick="simpanEdit()" class="px-4 py-2 text-xs bg-emerald-700 text-white font-semibold rounded-lg hover:bg-emerald-800">Simpan Perubahan</button>
       </div>
     </div>
   </div>
@@ -229,14 +270,13 @@
 
     function cekUtusanLain() {
       const isLain = document.getElementById('pilih-utusan').value === 'LAINNYA';
-      document.getElementById('wadah-utusan-manual').classList.toggle('hidden', !isLain);
+      document.getElementById('utusan-manual').classList.toggle('hidden', !isLain);
       document.getElementById('utusan-manual').required = isLain;
     }
 
-    function cekJabatanLain() {
-      const isLain = document.getElementById('pilih-jabatan').value === 'LAINNYA';
-      document.getElementById('wadah-jabatan-manual').classList.toggle('hidden', !isLain);
-      document.getElementById('jabatan-manual').required = isLain;
+    function toggleLain(idSelect, idInput) {
+      const isLain = document.getElementById(idSelect).value === 'LAINNYA';
+      document.getElementById(idInput).classList.toggle('hidden', !isLain);
     }
 
     function toggleLoginModal() {
@@ -334,7 +374,9 @@
           const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
           const ket = item.keterangan || '';
           const badgeWarna = ket.includes('Waqi') ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ket.includes('Maudlu') ? 'bg-amber-50 text-amber-700 border-amber-200' : ket.includes('Qonun') ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-slate-50 text-slate-600 border-slate-200';
-          const tombolHapus = isPetugas ? `<button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-2 font-bold">✕</button>` : '';
+          const tombolAksi = isPetugas ? `
+            <button onclick="bukaModalEdit(${item.id})" class="text-xs text-amber-600 hover:text-amber-800 ml-2 font-bold" title="Edit">✏️</button>
+            <button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-1.5 font-bold" title="Hapus">✕</button>` : '';
           return `
             <div class="flex justify-between items-center py-1.5 border-t border-slate-100 first:border-t-0">
               <div>
@@ -343,7 +385,7 @@
               </div>
               <div class="flex items-center shrink-0 ml-2">
                 <span class="text-[11px] text-slate-400">${jam} WIB</span>
-                ${tombolHapus}
+                ${tombolAksi}
               </div>
             </div>`;
         }).join('');
@@ -364,17 +406,19 @@
       const btn = document.getElementById('btn-simpan');
       btn.disabled = true; btn.innerText = 'Menyimpan...';
 
-      const nama1 = document.getElementById('nama1').value.trim();
-      const nama2 = document.getElementById('nama2').value.trim();
       const pilihUtusan = document.getElementById('pilih-utusan').value;
       const utusan = pilihUtusan === 'LAINNYA' ? document.getElementById('utusan-manual').value.trim() : pilihUtusan;
       const komisi = document.getElementById('komisi').value;
-      const pilihJabatan = document.getElementById('pilih-jabatan').value;
-      const jabatan = pilihJabatan === 'LAINNYA' ? document.getElementById('jabatan-manual').value.trim() : pilihJabatan;
-      const keterangan = jabatan ? `${komisi} • ${jabatan}` : komisi;
 
-      const barisBaru = [{ nama: nama1, utusan, keterangan }];
-      if (nama2) barisBaru.push({ nama: nama2, utusan, keterangan });
+      const nama1 = document.getElementById('nama1').value.trim();
+      const jab1 = document.getElementById('jabatan1').value === 'LAINNYA' ? document.getElementById('jabatan1-manual').value.trim() : document.getElementById('jabatan1').value;
+      const barisBaru = [{ nama: nama1, utusan, keterangan: jab1 ? `${komisi} • ${jab1}` : komisi }];
+
+      const nama2 = document.getElementById('nama2').value.trim();
+      if (nama2) {
+        const jab2 = document.getElementById('jabatan2').value === 'LAINNYA' ? document.getElementById('jabatan2-manual').value.trim() : document.getElementById('jabatan2').value;
+        barisBaru.push({ nama: nama2, utusan, keterangan: jab2 ? `${komisi} • ${jab2}` : komisi });
+      }
 
       const { error } = await db.from('absensi_lbm').insert(barisBaru);
       btn.disabled = false; btn.innerText = '+ Simpan ke Daftar Hadir';
@@ -382,13 +426,42 @@
       if (!error) {
         document.getElementById('nama1').value = '';
         document.getElementById('nama2').value = '';
-        document.getElementById('jabatan-manual').value = '';
+        document.getElementById('jabatan1-manual').value = '';
+        document.getElementById('jabatan2-manual').value = '';
         document.getElementById('nama1').focus();
         muatData();
       } else {
         alert('Gagal menyimpan: ' + error.message);
       }
     });
+    function bukaModalEdit(id) {
+      const item = semuaData.find(d => d.id === id);
+      if (!item) return;
+      document.getElementById('edit-id').value = item.id;
+      document.getElementById('edit-nama').value = item.nama;
+      document.getElementById('edit-utusan').value = item.utusan;
+      const bagian = (item.keterangan || '').split(' • ');
+      document.getElementById('edit-komisi').value = bagian[0] || "Komisi Waqi'iyah";
+      document.getElementById('edit-jabatan').value = bagian[1] || '';
+      document.getElementById('modal-edit').classList.remove('hidden');
+    }
+
+    function tutupModalEdit() {
+      document.getElementById('modal-edit').classList.add('hidden');
+    }
+
+    async function simpanEdit() {
+      const id = document.getElementById('edit-id').value;
+      const nama = document.getElementById('edit-nama').value.trim();
+      const utusan = document.getElementById('edit-utusan').value.trim();
+      const komisi = document.getElementById('edit-komisi').value;
+      const jabatan = document.getElementById('edit-jabatan').value.trim();
+      if (!nama || !utusan) return alert('Nama dan utusan tidak boleh kosong!');
+      const keterangan = jabatan ? `${komisi} • ${jabatan}` : komisi;
+      const { error } = await db.from('absensi_lbm').update({ nama, utusan, keterangan }).eq('id', id);
+      if (!error) { tutupModalEdit(); muatData(); }
+      else alert('Gagal mengubah: ' + error.message);
+    }
 
     async function hapusData(id) {
       if (confirm('Hapus nama ini dari daftar hadir?')) { await db.from('absensi_lbm').delete().eq('id', id); muatData(); }
@@ -415,10 +488,7 @@
       const kata = (document.getElementById('cari-pcnu').value || '').toLowerCase();
       const isPetugas = localStorage.getItem('petugas_lbm') === 'true';
 
-      const semuaDelegasi = [
-        ...daftarPCNU.map(p => 'PCNU ' + p),
-        ...daftarPP
-      ];
+      const semuaDelegasi = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
       Object.keys(dataAdmin).forEach(u => {
         if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u);
       });
@@ -468,5 +538,3 @@
   </script>
 </body>
 </html>
-
-
