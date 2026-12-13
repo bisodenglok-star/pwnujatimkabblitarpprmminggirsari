@@ -14,19 +14,19 @@
 </head>
 <body class="bg-emerald-50 min-h-screen text-slate-800 font-sans">
 
-  <!-- Header -->
+    <!-- Header -->
   <header class="bg-emerald-800 text-white shadow-md">
     <div class="max-w-3xl mx-auto px-4 py-5 flex justify-between items-start gap-3">
       <div>
         <p class="text-xs uppercase tracking-wider text-emerald-200 font-semibold">Bahtsul Masail Syuriyah PWNU Jawa Timur</p>
-        <h1 class="text-lg sm:text-xl font-bold leading-snug mt-0.5">PP. Roudlotul Muta'allimin (Minggirsari)</h1>
+        <h1 onclick="ketukJudulRahasia()" class="text-lg sm:text-xl font-bold leading-snug mt-0.5 select-none cursor-pointer">PP. Roudlotul Muta'allimin (Minggirsari)</h1>
         <p class="text-xs text-emerald-100 mt-1">Kanigoro, Blitar • 03–04 Rajab 1448 H / 12–13 Desember 2026</p>
       </div>
-      <button id="btn-petugas" onclick="toggleLoginModal()" class="shrink-0 bg-emerald-700 hover:bg-emerald-600 text-xs px-3 py-2 rounded-lg border border-emerald-500 transition">
-        🔒 Petugas
+      <button id="btn-petugas" onclick="toggleLoginModal()" class="hidden shrink-0 bg-emerald-700 hover:bg-emerald-600 text-xs px-3 py-2 rounded-lg border border-emerald-500 transition">
+        🔒 Buka Kunci
       </button>
-      <button id="btn-logout" onclick="logoutPetugas()" class="hidden shrink-0 bg-red-700 hover:bg-red-600 text-xs px-3 py-2 rounded-lg border border-red-500 transition">
-        Keluar
+      <button id="btn-logout" onclick="kunciSementara()" class="hidden shrink-0 bg-amber-600 hover:bg-amber-700 text-xs px-3 py-2 rounded-lg font-semibold transition">
+        🔒 Kunci Layar
       </button>
     </div>
   </header>
@@ -330,15 +330,13 @@
     </div>
   </div>
   <script>
-    const SUPABASE_URL = 'https://' + 'dliyiauwdjiceqtkheaj' + '.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_oaUEMQBiBnVrNhNPOLSbwQ_WAn2m9pw';
-    const SHEET_CSV_URL = 'https://docs.google.' + 'com/spreadsheets/d/1NHCsI4lfp7N3TkCnhCoUNDgpV9qmHX_A/gviz/tq?tqx=out:csv';
-    const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const PASSWORD_PETUGAS = 'cemani47';
+       const PASSWORD_PETUGAS = 'blitar2026';
+    const KUNCI_PERANGKAT = 'owner_minggirsari_2026';
     let semuaData = new Array();
     let dataAdmin = {};
     let dataMandat = new Array();
     let filterKomisiAktif = 'SEMUA';
+    let hitunganKetuk = 0;
 
     const daftarPCNU = new Array("Kota Surabaya","Kab. Sidoarjo","Kab. Gresik","Kab. Mojokerto","Kota Mojokerto","Kab. Jombang","Kab. Nganjuk","Kab. Kediri","Kota Kediri","Kab. Blitar","Kota Blitar","Kab. Tulungagung","Kab. Trenggalek","Kab. Pacitan","Kab. Ponorogo","Kab. Ngawi","Kab. Madiun","Kota Madiun","Kab. Magetan","Kab. Tuban","Kab. Bojonegoro","Kab. Lamongan","Kab. Malang","Kota Malang","Kota Batu","Kab. Lumajang","Kab. Jember","Kencong","Kab. Banyuwangi","Kab. Probolinggo","Kota Probolinggo","Kraksaan","Kab. Bondowoso","Kab. Situbondo","Kab. Pasuruan","Kota Pasuruan","Bangil","Kab. Bangkalan","Kab. Pamekasan","Kab. Sampang","Kab. Sumenep","Bawean","Kangean","Masalembu","Babat");
     const daftarPP = new Array("PP. Besuk Pasuruan","PP. Nurul Cholil Bangkalan","PP. Lirboyo Induk Kediri","PP. Sunan Drajat Lamongan","PP. Al Falah Ploso Kediri","PP. Langitan Tuban");
@@ -360,7 +358,13 @@
     }
 
     perbaruiDropdownUtusan();
-    if (localStorage.getItem('petugas_lbm') === 'true') aktifkanModePetugas();
+        if (localStorage.getItem('device_lbm_owner') === KUNCI_PERANGKAT) {
+      if (localStorage.getItem('petugas_lbm') === 'true') {
+        aktifkanModePetugas();
+      } else {
+        document.getElementById('btn-petugas').classList.remove('hidden');
+      }
+    }
 
     function cekUtusanLain() {
       const isLain = document.getElementById('pilih-utusan').value === 'LAINNYA';
@@ -373,6 +377,15 @@
       document.getElementById(idInput).classList.toggle('hidden', !isLain);
     }
 
+    function ketukJudulRahasia() {
+      hitunganKetuk++;
+      if (hitunganKetuk >= 5) {
+        hitunganKetuk = 0;
+        toggleLoginModal();
+      }
+      setTimeout(() => { hitunganKetuk = 0; }, 3000);
+    }
+
     function toggleLoginModal() {
       document.getElementById('modal-login').classList.toggle('hidden');
       document.getElementById('input-password').value = '';
@@ -381,6 +394,7 @@
 
     function cekPassword() {
       if (document.getElementById('input-password').value === PASSWORD_PETUGAS) {
+        localStorage.setItem('device_lbm_owner', KUNCI_PERANGKAT);
         localStorage.setItem('petugas_lbm', 'true');
         aktifkanModePetugas();
         toggleLoginModal();
@@ -398,8 +412,10 @@
       document.getElementById('btn-logout').classList.remove('hidden');
     }
 
-    function logoutPetugas() { localStorage.removeItem('petugas_lbm'); location.reload(); }
-
+    function kunciSementara() {
+      localStorage.removeItem('petugas_lbm');
+      location.reload();
+    }
     function gantiHalaman(hal) {
       document.getElementById('halaman-absensi').classList.toggle('hidden', hal !== 'absensi');
       document.getElementById('halaman-mandat').classList.toggle('hidden', hal !== 'mandat');
