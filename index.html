@@ -394,9 +394,10 @@
       };
 
       updateKomisi('Waqi', 'total-waqiiyah', 'rincian-waqiiyah');
+            updateKomisi('Waqi', 'total-waqiiyah', 'rincian-waqiiyah');
       updateKomisi('Maudlu', 'total-maudluiyah', 'rincian-maudluiyah');
       updateKomisi('Qonun', 'total-qonuniyah', 'rincian-qonuniyah');
-    }
+
       let jmlSyuriah = 0, jmlLbm = 0, jmlLain = 0;
       semuaData.forEach(d => {
         const bagian = (d.keterangan || '').split(' • ');
@@ -412,10 +413,9 @@
       document.getElementById('stat-syuriah').innerHTML = `${jmlSyuriah} <span class="text-xs font-normal text-slate-500">(${pct(jmlSyuriah, total)}%)</span>`;
       document.getElementById('stat-lbm').innerHTML = `${jmlLbm} <span class="text-xs font-normal text-slate-500">(${pct(jmlLbm, total)}%)</span>`;
       document.getElementById('stat-lain').innerHTML = `${jmlLain} <span class="text-xs font-normal text-slate-500">(${pct(jmlLain, total)}%)</span>`;
+    }
+
     async function muatData() {
-      const { data, error } = await db.from('absensi_lbm').select('*').order('created_at', { ascending: false });
-      if (!error && data) {
-        semuaData = data;
         hitungStatistikSemua();
         filterDaftar();
       }
