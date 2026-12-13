@@ -640,67 +640,123 @@
       await db.from('administrasi_pcnu').upsert(sekarang, { onConflict: 'pcnu' });
     }
 
-    async function downloadPDF() {
+        async function downloadPDF() {
       await muatData();
       await muatDataAdmin();
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF('p', 'mm', 'a4');
 
-      doc.setFontSize(13);
-      doc.setFont(undefined, 'bold');
-      doc.text('DAFTAR HADIR & JALSAH BAHTSUL MASAIL PWNU JAWA TIMUR', 105, 15, { align: 'center' });
-      doc.setFontSize(10);
-      doc.setFont(undefined, 'normal');
-      doc.text("PP. Roudlotul Muta'allimin (Minggirsari) Kanigoro, Blitar • 12–13 Desember 2026", 105, 21, { align: 'center' });
-      doc.setFontSize(9);
-      const jmlUla = semuaData.filter(d => d.jalsah_ula).length;
-      const jmlTsani = semuaData.filter(d => d.jalsah_tsani).length;
-      doc.text(`Total Peserta: ${semuaData.length} Org  |  Jalsah Ula: ${jmlUla} Org  |  Jalsah Tsani: ${jmlTsani} Org`, 14, 28);
+      const kuningHeader = new Array(253, 224, 71);
+      const hitamTeks = new Array(15, 23, 42);
+      const garisTabel = new Array(100, 116, 139);
+      const abuTotal = new Array(241, 245, 249);
+      const hijauHeader = new Array(6, 95, 70);
 
-      const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
-      const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
-      const barisHadir = dataUrut.map((item, i) => {
-        const bagian = (item.keterangan || '').split(' • ');
-        return [i + 1, item.nama, item.utusan, bagian[0] || '-', bagian[1] || '-', item.jalsah_ula ? 'YA' : '-', item.jalsah_tsani ? 'YA' : '-'];
+      const listHadirPCNU = [];
+      const listAbsenPCNU = [];
+      let totSyuriah = 0, totLbm = 0, totNon = 0;
+
+      daftarPCNU.forEach((p, idx) => {
+        const namaResmi = 'PCNU ' + p;
+        const anggota = semuaData.filter(d => d.utusan.trim().toLowerCase() === namaResmi.toLowerCase());
+        let s = 0, l = 0, n = 0;
+        anggota.forEach(a => {
+          const jab = ((a.keterangan || '').split(' • ')[1] || '').toLowerCase();
+          if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++;
+          else if (jab.includes('lbm')) l++;
+          else n++;
+        });
+        const jml = s + l + n;
+        if (jml > 0) {
+          totSyuriah += s; totLbm += l; totNon += n;
+          listHadirPCNU.push([idx + 1, namaResmi, s || '', l || '', n || '', jml]);
+        } else {
+          listAbsenPCNU.push([idx + 1, namaResmi, '', '', '', 0]);
+        }
       });
 
+      // HALAMAN 1: REKAP KEHADIRAN & KETIDAKHADIRAN PCNU
+      doc.setFontSize(12);
+      doc.setFont(undefined, 'bold');
+      doc.text(`Daftar Rekap Kehadiran ${listHadirPCNU.length} Delegasi PCNU*`, 105, 14, { align: 'center' });
+      doc.text('Bahtsul Masail Syuriyah PWNU Jawa Timur 2026', 105, 20, { align: 'center' });
+      doc.setFontSize(8.5);
+      doc.setFont(undefined, 'normal');
+      doc.text("PP. Roudlotul Muta'allimin (Minggirsari) Kanigoro, Blitar • 12–13 Desember 2026", 105, 25, { align: 'center' });
+
+      if (listHadirPCNU.length > 0) {
+        listHadirPCNU.push(['', 'TOTAL KEHADIRAN PCNU', totSyuriah, totLbm, totNon, totSyuriah + totLbm + totNon]);
+      }
+
       doc.autoTable({
-        startY: 31,
+        startY: 29,
+        head: [['NO', 'DELEGASI PCNU', 'Syuriah', 'LBM', 'Non**', 'Jumlah']],
+        body: listHadirPCNU,
+        theme: 'grid',
+        styles: { fontSize: 8, cellPadding: 1.5, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 },
+        headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' },
+        columnStyles: { 0: { halign: 'center', cellWidth: 12 }, 2: { halign: 'center', cellWidth: 20 }, 3: { halign: 'center', cellWidth: 20 }, 4: { halign: 'center', cellWidth: 20 }, 5: { halign: 'center', cellWidth: 22, fontStyle: 'bold' } },
+        didParseCell: (data) => {
+          if (data.row.index === listHadirPCNU.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = abuTotal; }
+        }
+      });
+
+      let yBerikut = doc.lastAutoTable.finalY + 8;
+      if (yBerikut > 250) { doc.addPage(); yBerikut = 16; }
+
+      doc.setFontSize(11);
+      doc.setFont(undefined, 'bold');
+      doc.text(`Daftar Rekap Ketidakhadiran ${listAbsenPCNU.length} Delegasi PCNU*`, 105, yBerikut, { align: 'center' });
+
+      doc.autoTable({
+        startY: yBerikut + 3,
+        head: [['NO', 'DELEGASI PCNU', 'Syuriah', 'LBM', 'Non**', 'Jumlah']],
+        body: listAbsenPCNU,
+        theme: 'grid',
+        styles: { fontSize: 8, cellPadding: 1.5, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 },
+        headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' },
+        columnStyles: { 0: { halign: 'center', cellWidth: 12 }, 2: { halign: 'center', cellWidth: 20 }, 3: { halign: 'center', cellWidth: 20 }, 4: { halign: 'center', cellWidth: 20 }, 5: { halign: 'center', cellWidth: 22 } }
+      });
+
+      // HALAMAN 2: DAFTAR NAMA PESERTA & JALSAH
+      doc.addPage();
+      doc.setFontSize(12);
+      doc.setFont(undefined, 'bold');
+      doc.text('DAFTAR NAMA PESERTA & KEHADIRAN JALSAH', 105, 15, { align: 'center' });
+      const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
+      const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
+      doc.autoTable({
+        startY: 20,
         head: [['No', 'Nama Lengkap & Gelar', 'Utusan', 'Komisi', 'Jabatan', 'Ula', 'Tsani']],
-        body: barisHadir,
+        body: dataUrut.map((item, i) => {
+          const b = (item.keterangan || '').split(' • ');
+          return [i + 1, item.nama, item.utusan, b[0] || '-', b[1] || '-', item.jalsah_ula ? 'YA' : '-', item.jalsah_tsani ? 'YA' : '-'];
+        }),
         styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: [6, 95, 70] },
+        headStyles: { fillColor: hijauHeader },
         columnStyles: { 5: { halign: 'center' }, 6: { halign: 'center' } }
       });
 
+      // HALAMAN 3: REKAP ADMINISTRASI
       doc.addPage();
-      doc.setFontSize(13);
+      doc.setFontSize(12);
       doc.setFont(undefined, 'bold');
       doc.text('REKAP REGISTRASI ADMINISTRASI DELEGASI', 105, 15, { align: 'center' });
-      doc.setFontSize(10);
-      doc.setFont(undefined, 'normal');
-      doc.text("Bahtsul Masail Syuriyah PWNU Jawa Timur • PP. Roudlotul Muta'allimin Blitar", 105, 21, { align: 'center' });
-
       const semuaDelegasi = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
-      Object.keys(dataAdmin).forEach(u => {
-        if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u);
-      });
-
-      const barisAdmin = semuaDelegasi.map((nama, i) => {
-        const r = dataAdmin[nama] || {};
-        return [i + 1, nama, r.mandat ? 'YA' : '-', r.ibarat ? 'YA' : '-', r.uang_reg ? 'YA' : '-', r.petugas || '-'];
-      });
-
+      Object.keys(dataAdmin).forEach(u => { if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u); });
       doc.autoTable({
-        startY: 27,
+        startY: 20,
         head: [['No', 'Delegasi (PCNU / Pesantren / Lainnya)', 'Mandat', 'Ibarat', 'Uang Reg', 'Petugas']],
-        body: barisAdmin,
+        body: semuaDelegasi.map((nama, i) => {
+          const r = dataAdmin[nama] || {};
+          return [i + 1, nama, r.mandat ? 'YA' : '-', r.ibarat ? 'YA' : '-', r.uang_reg ? 'YA' : '-', r.petugas || '-'];
+        }),
         styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: [6, 95, 70] },
+        headStyles: { fillColor: hijauHeader },
         columnStyles: { 2: { halign: 'center' }, 3: { halign: 'center' }, 4: { halign: 'center' } }
       });
 
-      doc.save('Laporan-Bahtsul-Masail-PWNU-Jatim.pdf');
+      doc.save('Laporan-Bahtsul-Masail-PWNU-Jatim-2026.pdf');
     }
 
     setInterval(() => {
