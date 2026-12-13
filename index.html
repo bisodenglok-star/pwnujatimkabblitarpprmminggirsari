@@ -221,19 +221,24 @@
         </div>
       </section>
 
-      <section class="grid grid-cols-3 gap-2.5">
-        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-emerald-700 text-center">
-          <p class="text-sm sm:text-base font-bold text-slate-800" id="mandat-jab-syuriah">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+            <!-- Tab Filter Jabatan Surat Mandat -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+        <button onclick="setFilterJabMandat('SEMUA')" id="mtab-SEMUA" class="bg-emerald-800 text-white p-2.5 rounded-xl shadow-sm text-center transition">
+          <p class="text-sm font-bold" id="mandat-jab-semua">0 (100%)</p>
+          <p class="text-[11px] font-semibold">Semua Jabatan</p>
+        </button>
+        <button onclick="setFilterJabMandat('SYURIAH')" id="mtab-SYURIAH" class="bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-emerald-700 text-center hover:bg-emerald-50 transition">
+          <p class="text-sm font-bold" id="mandat-jab-syuriah">0 (0%)</p>
           <p class="text-[11px] text-emerald-800 font-bold">Unsur Syuriah</p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-teal-600 text-center">
-          <p class="text-sm sm:text-base font-bold text-slate-800" id="mandat-jab-lbm">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+        </button>
+        <button onclick="setFilterJabMandat('LBM')" id="mtab-LBM" class="bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-teal-600 text-center hover:bg-teal-50 transition">
+          <p class="text-sm font-bold" id="mandat-jab-lbm">0 (0%)</p>
           <p class="text-[11px] text-teal-800 font-bold">Unsur LBM</p>
-        </div>
-        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-slate-500 text-center">
-          <p class="text-sm sm:text-base font-bold text-slate-800" id="mandat-jab-lain">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
-          <p class="text-[11px] text-slate-700 font-bold">Selain Keduanya</p>
-        </div>
+        </button>
+        <button onclick="setFilterJabMandat('LAIN')" id="mtab-LAIN" class="bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-amber-500 text-center hover:bg-amber-50 transition">
+          <p class="text-sm font-bold" id="mandat-jab-lain">0 (0%)</p>
+          <p class="text-[11px] text-amber-800 font-bold">Selain Keduanya</p>
+        </button>
       </section>
 
       <section class="bg-white p-3.5 rounded-xl shadow-sm flex flex-col sm:flex-row justify-between items-center gap-2.5">
@@ -444,6 +449,32 @@
       }
     }
 
+        let filterJabMandatAktif = 'SEMUA';
+
+    function kategoriJabatanMandat(jabRaw) {
+      const j = (jabRaw || '').toLowerCase().trim();
+      if (j.includes('syuriah') || j.includes('syuriyah') || j.includes('rais') || j.includes('katib') || j.includes("a'wan") || j.includes('awan')) {
+        return 'SYURIAH';
+      }
+      if (j.includes('lbm') || j.includes('anggota')) {
+        return 'LBM';
+      }
+      return 'LAIN';
+    }
+
+    function setFilterJabMandat(kode) {
+      filterJabMandatAktif = kode;
+      new Array('SEMUA', 'SYURIAH', 'LBM', 'LAIN').forEach(k => {
+        const el = document.getElementById('mtab-' + k);
+        if (k === kode) {
+          el.className = 'bg-emerald-800 text-white p-2.5 rounded-xl shadow-md text-center transition';
+        } else {
+          el.className = 'bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-slate-300 text-center hover:bg-slate-50 transition';
+        }
+      });
+      renderSuratMandat();
+    }
+
     function hitungStatistikMandat() {
       const grupSemua = {};
       dataMandat.forEach(item => { const k = item.delegasi.trim(); if (!grupSemua[k]) grupSemua[k] = new Array(); grupSemua[k].push(item); });
@@ -454,9 +485,9 @@
       const tot = dataMandat.length;
       const pctM = (n) => tot > 0 ? Math.round((n / tot) * 100) : 0;
       dataMandat.forEach(item => {
-        const j = (item.jabatan || '').toLowerCase();
-        if (j.includes('syuriah') || j.includes('syuriyah') || j.includes('rais') || j.includes('katib') || j.includes("a'wan") || j.includes('awan')) mSyuriah++;
-        else if (j.includes('lbm')) mLbm++;
+        const kat = kategoriJabatanMandat(item.jabatan);
+        if (kat === 'SYURIAH') mSyuriah++;
+        else if (kat === 'LBM') mLbm++;
         else mLain++;
       });
       return { totDelegasi: semuaNamaDelegasi.length, jmlPCNU, jmlPondok, totPeserta: tot, mSyuriah, mLbm, mLain, pctSyuriah: pctM(mSyuriah), pctLbm: pctM(mLbm), pctLain: pctM(mLain) };
@@ -470,12 +501,18 @@
       document.getElementById('mandat-tot-pcnu').innerText = `(${st.jmlPCNU})`;
       document.getElementById('mandat-tot-pondok').innerText = `(${st.jmlPondok})`;
       document.getElementById('mandat-tot-peserta').innerText = `(${st.totPeserta})`;
-      document.getElementById('mandat-jab-syuriah').innerHTML = `${st.mSyuriah} <span class="text-xs font-normal text-slate-500">(${st.pctSyuriah}%)</span>`;
-      document.getElementById('mandat-jab-lbm').innerHTML = `${st.mLbm} <span class="text-xs font-normal text-slate-500">(${st.pctLbm}%)</span>`;
-      document.getElementById('mandat-jab-lain').innerHTML = `${st.mLain} <span class="text-xs font-normal text-slate-500">(${st.pctLain}%)</span>`;
+      document.getElementById('mandat-jab-semua').innerText = `${st.totPeserta} (100%)`;
+      document.getElementById('mandat-jab-syuriah').innerText = `${st.mSyuriah} (${st.pctSyuriah}%)`;
+      document.getElementById('mandat-jab-lbm').innerText = `${st.mLbm} (${st.pctLbm}%)`;
+      document.getElementById('mandat-jab-lain').innerText = `${st.mLain} (${st.pctLain}%)`;
 
-      const tersaring = dataMandat.filter(item => item.delegasi.toLowerCase().includes(kata) || item.nama.toLowerCase().includes(kata) || item.jabatan.toLowerCase().includes(kata));
-      if (tersaring.length === 0) { wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Data tidak ditemukan.</p>'; return; }
+      const tersaring = dataMandat.filter(item => {
+        const cocokKata = item.delegasi.toLowerCase().includes(kata) || item.nama.toLowerCase().includes(kata) || item.jabatan.toLowerCase().includes(kata);
+        const cocokJab = filterJabMandatAktif === 'SEMUA' || kategoriJabatanMandat(item.jabatan) === filterJabMandatAktif;
+        return cocokKata && cocokJab;
+      });
+
+      if (tersaring.length === 0) { wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Tidak ada peserta pada kategori jabatan ini.</p>'; return; }
 
       const grupTampil = {}; const urutan = new Array();
       tersaring.forEach(item => { const k = item.delegasi.trim(); if (!grupTampil[k]) { grupTampil[k] = new Array(); urutan.push(k); } grupTampil[k].push(item); });
@@ -487,6 +524,7 @@
         return `<div class="p-4 hover:bg-slate-50/70 transition"><div class="flex justify-between items-center gap-2 mb-2"><div class="flex items-center gap-2 flex-wrap"><span class="text-xs font-bold text-slate-400">${idxDel + 1}.</span><h4 class="font-bold text-emerald-900 text-sm">${del} <span class="text-emerald-700 font-semibold">(${list.length} org)</span></h4></div>${tagJenis}</div><div class="pl-3 border-l-2 border-emerald-200">${barisOrang}</div></div>`;
       }).join('');
     }
+
     function hitungStatistikSemua() {
       const total = semuaData.length;
       const pct = (jml, pembagi) => pembagi > 0 ? Math.round((jml / pembagi) * 100) : 0;
