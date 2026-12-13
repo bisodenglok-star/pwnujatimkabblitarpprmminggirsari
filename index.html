@@ -652,69 +652,6 @@
       const abuTotal = new Array(241, 245, 249);
       const hijauHeader = new Array(6, 95, 70);
 
-      const listHadirPCNU = [];
-      const listAbsenPCNU = [];
-      let totSyuriah = 0, totLbm = 0, totNon = 0;
-
-      daftarPCNU.forEach((p, idx) => {
-        const namaResmi = 'PCNU ' + p;
-        const anggota = semuaData.filter(d => d.utusan.trim().toLowerCase() === namaResmi.toLowerCase());
-        let s = 0, l = 0, n = 0;
-        anggota.forEach(a => {
-          const jab = ((a.keterangan || '').split(' • ')[1] || '').toLowerCase();
-          if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++;
-          else if (jab.includes('lbm')) l++;
-          else n++;
-        });
-        const jml = s + l + n;
-        if (jml > 0) {
-          totSyuriah += s; totLbm += l; totNon += n;
-          listHadirPCNU.push([idx + 1, namaResmi, s || '', l || '', n || '', jml]);
-        } else {
-          listAbsenPCNU.push([idx + 1, namaResmi, '', '', '', 0]);
-        }
-      });
-
-      // HALAMAN 1: REKAP KEHADIRAN & KETIDAKHADIRAN PCNU
-      doc.setFontSize(12);
-      doc.setFont(undefined, 'bold');
-      doc.text(`Daftar Rekap Kehadiran ${listHadirPCNU.length} Delegasi PCNU*`, 105, 14, { align: 'center' });
-      doc.text('Bahtsul Masail Syuriyah PWNU Jawa Timur 2026', 105, 20, { align: 'center' });
-      doc.setFontSize(8.5);
-      doc.setFont(undefined, 'normal');
-      doc.text("PP. Roudlotul Muta'allimin (Minggirsari) Kanigoro, Blitar • 12–13 Desember 2026", 105, 25, { align: 'center' });
-
-      if (listHadirPCNU.length > 0) {
-        listHadirPCNU.push(['', 'TOTAL KEHADIRAN PCNU', totSyuriah, totLbm, totNon, totSyuriah + totLbm + totNon]);
-      }
-
-      doc.autoTable({
-        startY: 29,
-        head: [['NO', 'DELEGASI PCNU', 'Syuriah', 'LBM', 'Non**', 'Jumlah']],
-        body: listHadirPCNU,
-        theme: 'grid',
-        styles: { fontSize: 8, cellPadding: 1.5, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 },
-        headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' },
-        columnStyles: { 0: { halign: 'center', cellWidth: 12 }, 2: { halign: 'center', cellWidth: 20 }, 3: { halign: 'center', cellWidth: 20 }, 4: { halign: 'center', cellWidth: 20 }, 5: { halign: 'center', cellWidth: 22, fontStyle: 'bold' } },
-        didParseCell: (data) => {
-          if (data.row.index === listHadirPCNU.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = abuTotal; }
-        }
-      });
-
-      let yBerikut = doc.lastAutoTable.finalY + 8;
-      if (yBerikut > 250) { doc.addPage(); yBerikut = 16; }
-    async function downloadPDF() {
-      await muatData();
-      await muatDataAdmin();
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF('p', 'mm', 'a4');
-
-      const kuningHeader = new Array(253, 224, 71);
-      const hitamTeks = new Array(15, 23, 42);
-      const garisTabel = new Array(100, 116, 139);
-      const abuTotal = new Array(241, 245, 249);
-      const hijauHeader = new Array(6, 95, 70);
-
       const hitungRincian = (anggota) => {
         let w = 0, m = 0, q = 0, s = 0, l = 0, n = 0;
         anggota.forEach(a => {
