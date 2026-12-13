@@ -9,7 +9,7 @@
     document.write('<scr' + 'ipt src="https://cdn.jsdelivr.' + 'net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
     document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></scr' + 'ipt>');
     document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></scr' + 'ipt>');
-        document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></scr' + 'ipt>');
+    document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></scr' + 'ipt>');
   </script>
 </head>
 <body class="bg-emerald-50 min-h-screen text-slate-800 font-sans">
@@ -33,13 +33,16 @@
 
   <main class="max-w-3xl mx-auto px-4 py-6 space-y-5">
 
-    <!-- Navigasi Tab Utama -->
-    <div class="bg-emerald-900 p-1.5 rounded-xl flex gap-1.5 shadow">
-      <button onclick="gantiHalaman('absensi')" id="menu-absensi" class="flex-1 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 shadow">
-        👥 Daftar Hadir & Jalsah
+    <!-- Navigasi 3 Tab Utama -->
+    <div class="bg-emerald-900 p-1.5 rounded-xl grid grid-cols-3 gap-1.5 shadow">
+      <button onclick="gantiHalaman('absensi')" id="menu-absensi" class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-emerald-900 shadow">
+        👥 Daftar Hadir
       </button>
-      <button onclick="gantiHalaman('admin')" id="menu-admin" class="flex-1 py-2 rounded-lg text-xs font-bold text-emerald-100 hover:bg-emerald-800">
-        📋 Registrasi Administrasi
+      <button onclick="gantiHalaman('mandat')" id="menu-mandat" class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold text-emerald-100 hover:bg-emerald-800">
+        📜 Surat Mandat
+      </button>
+      <button onclick="gantiHalaman('admin')" id="menu-admin" class="py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold text-emerald-100 hover:bg-emerald-800">
+        📋 Administrasi
       </button>
     </div>
 
@@ -50,9 +53,9 @@
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-3">
           <div>
             <h2 class="font-bold text-emerald-900">Input Kehadiran Peserta</h2>
-            <p class="text-xs text-slate-500">Centang Jalsah Ula / Tsani langsung di daftar bawah</p>
+            <p class="text-xs text-slate-500">1 Utusan & 1 Komisi yang sama, jabatan per orang</p>
           </div>
-                    <div class="flex flex-wrap gap-2 shrink-0">
+          <div class="flex flex-wrap gap-2 shrink-0">
             <button type="button" onclick="downloadPDF()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition">
               📄 PDF
             </button>
@@ -113,7 +116,6 @@
             </div>
           </div>
 
-          <!-- Pilihan Centang Langsung Jalsah Saat Input -->
           <div class="flex flex-wrap items-center gap-4 pt-1 text-xs font-semibold text-slate-700 bg-emerald-50/70 px-3 py-2 rounded-lg border border-emerald-100">
             <span class="text-emerald-900">Langsung centang sesi ruang:</span>
             <label class="flex items-center gap-1.5 cursor-pointer">
@@ -129,8 +131,7 @@
           </button>
         </form>
       </section>
-      <!-- Statistik Total, Jalsah & Per Komisi -->
-            <!-- Statistik Kehadiran PCNU, Jalsah & Per Komisi -->
+      <!-- Statistik Kehadiran PCNU, Jalsah & Per Komisi -->
       <section class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
         <div class="bg-emerald-900 text-white p-3 rounded-xl shadow-sm text-center">
           <p class="text-xl font-bold" id="persen-pcnu">0%</p>
@@ -164,7 +165,8 @@
           <p class="text-[10px] text-sky-700 font-semibold mt-0.5" id="rincian-qonuniyah">Ula: 0% | Tsani: 0%</p>
         </div>
       </section>
-            <!-- Statistik Unsur Jabatan (Syuriah, LBM, Lain-lain) -->
+
+      <!-- Statistik Unsur Jabatan -->
       <section class="grid grid-cols-3 gap-2.5">
         <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-emerald-700 text-center">
           <p class="text-base font-bold text-slate-800" id="stat-syuriah">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
@@ -191,7 +193,7 @@
         <input type="text" id="cari-nama" onkeyup="filterDaftar()" placeholder="Cari nama atau utusan..." class="w-full sm:w-64 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
       </section>
 
-      <!-- Daftar Kehadiran & Checklist Jalsah -->
+      <!-- Daftar Kehadiran -->
       <section class="bg-white rounded-xl shadow-sm overflow-hidden">
         <div class="px-5 py-3 bg-slate-50 border-b flex justify-between items-center">
           <h3 class="font-semibold text-sm text-slate-700">Daftar Peserta & Kehadiran Ruang (Jalsah)</h3>
@@ -202,8 +204,54 @@
         </div>
       </section>
     </div>
+    <!-- HALAMAN 2: DAFTAR PESERTA BERDASARKAN SURAT MANDAT -->
+    <div id="halaman-mandat" class="hidden space-y-4">
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-emerald-900 text-white p-3 rounded-xl shadow-sm text-center">
+          <p class="text-xs font-bold text-emerald-100">Total Delegasi <span class="text-base text-amber-300" id="mandat-tot-delegasi">(0)</span></p>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-emerald-600 text-center">
+          <p class="text-xs font-bold text-slate-700">PCNU <span class="text-base text-emerald-800" id="mandat-tot-pcnu">(0)</span></p>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-amber-500 text-center">
+          <p class="text-xs font-bold text-slate-700">Pondok / Non-PCNU <span class="text-base text-amber-700" id="mandat-tot-pondok">(0)</span></p>
+        </div>
+        <div class="bg-white p-3 rounded-xl shadow-sm border-b-4 border-sky-500 text-center">
+          <p class="text-xs font-bold text-slate-700">Total Peserta <span class="text-base text-sky-800" id="mandat-tot-peserta">(0)</span></p>
+        </div>
+      </section>
 
-    <!-- HALAMAN 2: REGISTRASI ADMINISTRASI -->
+      <section class="grid grid-cols-3 gap-2.5">
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-emerald-700 text-center">
+          <p class="text-sm sm:text-base font-bold text-slate-800" id="mandat-jab-syuriah">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+          <p class="text-[11px] text-emerald-800 font-bold">Unsur Syuriah</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-teal-600 text-center">
+          <p class="text-sm sm:text-base font-bold text-slate-800" id="mandat-jab-lbm">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+          <p class="text-[11px] text-teal-800 font-bold">Unsur LBM</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-slate-500 text-center">
+          <p class="text-sm sm:text-base font-bold text-slate-800" id="mandat-jab-lain">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+          <p class="text-[11px] text-slate-700 font-bold">Selain Keduanya</p>
+        </div>
+      </section>
+
+      <section class="bg-white p-3.5 rounded-xl shadow-sm flex flex-col sm:flex-row justify-between items-center gap-2.5">
+        <div class="flex items-center gap-2">
+          <h3 class="font-bold text-sm text-emerald-900">Daftar Peserta Berdasarkan Surat Mandat</h3>
+          <button onclick="muatSuratMandat()" class="text-[11px] bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-semibold px-2 py-1 rounded">↻ Sync</button>
+        </div>
+        <input type="text" id="cari-mandat" onkeyup="renderSuratMandat()" placeholder="Cari delegasi / nama / jabatan..." class="w-full sm:w-64 px-3 py-1.5 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+      </section>
+
+      <section class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div id="daftar-mandat-wadah" class="divide-y divide-slate-200">
+          <p class="p-6 text-center text-sm text-slate-400">Memuat data dari Google Spreadsheet...</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- HALAMAN 3: REGISTRASI ADMINISTRASI -->
     <section id="halaman-admin" class="hidden bg-white rounded-xl shadow-md overflow-hidden">
       <div class="p-4 bg-emerald-900 text-white space-y-3">
         <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
@@ -213,12 +261,9 @@
           </div>
           <input type="text" id="cari-pcnu" onkeyup="renderTabelAdmin()" placeholder="Cari PCNU / PP / Utusan..." class="w-full sm:w-52 px-3 py-1.5 rounded-lg text-xs text-slate-800 focus:outline-none">
         </div>
-
         <div id="box-tambah-delegasi" class="hidden pt-2 border-t border-emerald-800 flex gap-2">
           <input type="text" id="input-delegasi-baru" placeholder="Tambah delegasi luar daftar (misal: MWCNU / PP Lain)..." class="flex-1 px-3 py-1.5 rounded-lg text-xs text-slate-800 focus:outline-none">
-          <button onclick="tambahDelegasiBaru()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-3 py-1.5 rounded-lg text-xs shrink-0 transition">
-            + Tambah
-          </button>
+          <button onclick="tambahDelegasiBaru()" class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold px-3 py-1.5 rounded-lg text-xs shrink-0 transition">+ Tambah</button>
         </div>
       </div>
 
@@ -241,7 +286,7 @@
 
   </main>
 
-  <!-- Modal Login Password -->
+  <!-- Modal Login & Modal Edit -->
   <div id="modal-login" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl">
       <h3 class="font-bold text-lg text-slate-800 mb-1">Akses Petugas Registrasi</h3>
@@ -255,19 +300,12 @@
     </div>
   </div>
 
-  <!-- Modal Edit Peserta -->
   <div id="modal-edit" class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
     <div class="bg-white rounded-xl max-w-sm w-full p-5 shadow-xl space-y-3">
       <h3 class="font-bold text-base text-slate-800">Edit Data Peserta</h3>
       <input type="hidden" id="edit-id">
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar</label>
-        <input type="text" id="edit-nama" class="w-full px-3 py-2 border rounded-lg text-sm">
-      </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Utusan</label>
-        <input type="text" id="edit-utusan" class="w-full px-3 py-2 border rounded-lg text-sm">
-      </div>
+      <div><label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap & Gelar</label><input type="text" id="edit-nama" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
+      <div><label class="block text-xs font-semibold text-slate-600 mb-1">Utusan</label><input type="text" id="edit-utusan" class="w-full px-3 py-2 border rounded-lg text-sm"></div>
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Komisi / Status</label>
         <select id="edit-komisi" class="w-full px-3 py-2 border rounded-lg text-sm bg-white">
@@ -279,10 +317,7 @@
           <option value="PWNU / Panitia">PWNU / Panitia</option>
         </select>
       </div>
-      <div>
-        <label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label>
-        <input type="text" id="edit-jabatan" placeholder="Syuriah / LBM / lainnya..." class="w-full px-3 py-2 border rounded-lg text-sm">
-      </div>
+      <div><label class="block text-xs font-semibold text-slate-600 mb-1">Jabatan</label><input type="text" id="edit-jabatan" placeholder="Syuriah / LBM / lainnya..." class="w-full px-3 py-2 border rounded-lg text-sm"></div>
       <div class="flex justify-end gap-2 pt-2">
         <button onclick="tutupModalEdit()" class="px-4 py-2 text-xs text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
         <button onclick="simpanEdit()" class="px-4 py-2 text-xs bg-emerald-700 text-white font-semibold rounded-lg hover:bg-emerald-800">Simpan Perubahan</button>
@@ -292,14 +327,16 @@
   <script>
     const SUPABASE_URL = 'https://' + 'dliyiauwdjiceqtkheaj' + '.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_oaUEMQBiBnVrNhNPOLSbwQ_WAn2m9pw';
+    const SHEET_CSV_URL = 'https://docs.google.' + 'com/spreadsheets/d/1NHCsI4lfp7N3TkCnhCoUNDgpV9qmHX_A/gviz/tq?tqx=out:csv';
     const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     const PASSWORD_PETUGAS = 'cemani47';
-    let semuaData = [];
+    let semuaData = new Array();
     let dataAdmin = {};
+    let dataMandat = new Array();
     let filterKomisiAktif = 'SEMUA';
 
-    const daftarPCNU = ["Kota Surabaya","Kab. Sidoarjo","Kab. Gresik","Kab. Mojokerto","Kota Mojokerto","Kab. Jombang","Kab. Nganjuk","Kab. Kediri","Kota Kediri","Kab. Blitar","Kota Blitar","Kab. Tulungagung","Kab. Trenggalek","Kab. Pacitan","Kab. Ponorogo","Kab. Ngawi","Kab. Madiun","Kota Madiun","Kab. Magetan","Kab. Tuban","Kab. Bojonegoro","Kab. Lamongan","Kab. Malang","Kota Malang","Kota Batu","Kab. Lumajang","Kab. Jember","Kencong","Kab. Banyuwangi","Kab. Probolinggo","Kota Probolinggo","Kraksaan","Kab. Bondowoso","Kab. Situbondo","Kab. Pasuruan","Kota Pasuruan","Bangil","Kab. Bangkalan","Kab. Pamekasan","Kab. Sampang","Kab. Sumenep","Bawean","Kangean","Masalembu","Babat"];
-    const daftarPP = ["PP. Besuk Pasuruan","PP. Nurul Cholil Bangkalan","PP. Lirboyo Induk Kediri","PP. Sunan Drajat Lamongan","PP. Al Falah Ploso Kediri","PP. Langitan Tuban"];
+    const daftarPCNU = new Array("Kota Surabaya","Kab. Sidoarjo","Kab. Gresik","Kab. Mojokerto","Kota Mojokerto","Kab. Jombang","Kab. Nganjuk","Kab. Kediri","Kota Kediri","Kab. Blitar","Kota Blitar","Kab. Tulungagung","Kab. Trenggalek","Kab. Pacitan","Kab. Ponorogo","Kab. Ngawi","Kab. Madiun","Kota Madiun","Kab. Magetan","Kab. Tuban","Kab. Bojonegoro","Kab. Lamongan","Kab. Malang","Kota Malang","Kota Batu","Kab. Lumajang","Kab. Jember","Kencong","Kab. Banyuwangi","Kab. Probolinggo","Kota Probolinggo","Kraksaan","Kab. Bondowoso","Kab. Situbondo","Kab. Pasuruan","Kota Pasuruan","Bangil","Kab. Bangkalan","Kab. Pamekasan","Kab. Sampang","Kab. Sumenep","Bawean","Kangean","Masalembu","Babat");
+    const daftarPP = new Array("PP. Besuk Pasuruan","PP. Nurul Cholil Bangkalan","PP. Lirboyo Induk Kediri","PP. Sunan Drajat Lamongan","PP. Al Falah Ploso Kediri","PP. Langitan Tuban");
 
     function perbaruiDropdownUtusan() {
       const tambahanAdmin = Object.keys(dataAdmin).filter(k =>
@@ -356,31 +393,106 @@
       document.getElementById('btn-logout').classList.remove('hidden');
     }
 
-    function logoutPetugas() {
-      localStorage.removeItem('petugas_lbm');
-      location.reload();
-    }
+    function logoutPetugas() { localStorage.removeItem('petugas_lbm'); location.reload(); }
 
     function gantiHalaman(hal) {
-      const isAbsen = hal === 'absensi';
-      document.getElementById('halaman-absensi').classList.toggle('hidden', !isAbsen);
-      document.getElementById('halaman-admin').classList.toggle('hidden', isAbsen);
-      document.getElementById('menu-absensi').className = isAbsen ? 'flex-1 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 shadow' : 'flex-1 py-2 rounded-lg text-xs font-bold text-emerald-100 hover:bg-emerald-800';
-      document.getElementById('menu-admin').className = !isAbsen ? 'flex-1 py-2 rounded-lg text-xs font-bold bg-white text-emerald-900 shadow' : 'flex-1 py-2 rounded-lg text-xs font-bold text-emerald-100 hover:bg-emerald-800';
-      if (!isAbsen) muatDataAdmin();
+      document.getElementById('halaman-absensi').classList.toggle('hidden', hal !== 'absensi');
+      document.getElementById('halaman-mandat').classList.toggle('hidden', hal !== 'mandat');
+      document.getElementById('halaman-admin').classList.toggle('hidden', hal !== 'admin');
+      new Array('absensi', 'mandat', 'admin').forEach(tab => {
+        document.getElementById('menu-' + tab).className = tab === hal
+          ? 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold bg-white text-emerald-900 shadow'
+          : 'py-2 px-1 rounded-lg text-[11px] sm:text-xs font-bold text-emerald-100 hover:bg-emerald-800';
+      });
+      if (hal === 'mandat' && dataMandat.length === 0) muatSuratMandat();
+      if (hal === 'admin') muatDataAdmin();
+    }
+    function parseCSVLine(line) {
+      const result = new Array();
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line.charAt(i);
+        if (ch === '"') {
+          if (inQuotes && line.charAt(i + 1) === '"') { cur += '"'; i++; }
+          else inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) { result.push(cur.trim()); cur = ''; }
+        else cur += ch;
+      }
+      result.push(cur.trim());
+      return result;
     }
 
-            function hitungStatistikSemua() {
+    async function muatSuratMandat() {
+      const wadah = document.getElementById('daftar-mandat-wadah');
+      if (wadah && dataMandat.length === 0) wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Menyinkronkan data dari Google Spreadsheet...</p>';
+      try {
+        const res = await fetch(SHEET_CSV_URL);
+        const text = await res.text();
+        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
+        const hasil = new Array();
+        for (let i = 1; i < lines.length; i++) {
+          const cols = parseCSVLine(lines.at(i));
+          const delegasi = cols.at(1) || '';
+          const nama = cols.at(2) || '';
+          const jabatan = cols.at(3) || '';
+          if (delegasi && nama && delegasi.toLowerCase() !== 'delegasi dari') hasil.push({ delegasi, nama, jabatan });
+        }
+        dataMandat = hasil;
+        renderSuratMandat();
+      } catch (err) {
+        if (wadah) wadah.innerHTML = '<p class="p-6 text-center text-xs text-red-600">Gagal memuat Google Spreadsheet.</p>';
+      }
+    }
+
+    function hitungStatistikMandat() {
+      const grupSemua = {};
+      dataMandat.forEach(item => { const k = item.delegasi.trim(); if (!grupSemua[k]) grupSemua[k] = new Array(); grupSemua[k].push(item); });
+      const semuaNamaDelegasi = Object.keys(grupSemua);
+      const jmlPCNU = semuaNamaDelegasi.filter(d => d.toLowerCase().includes('pcnu')).length;
+      const jmlPondok = semuaNamaDelegasi.length - jmlPCNU;
+      let mSyuriah = 0, mLbm = 0, mLain = 0;
+      const tot = dataMandat.length;
+      const pctM = (n) => tot > 0 ? Math.round((n / tot) * 100) : 0;
+      dataMandat.forEach(item => {
+        const j = (item.jabatan || '').toLowerCase();
+        if (j.includes('syuriah') || j.includes('syuriyah') || j.includes('rais') || j.includes('katib') || j.includes("a'wan") || j.includes('awan')) mSyuriah++;
+        else if (j.includes('lbm')) mLbm++;
+        else mLain++;
+      });
+      return { totDelegasi: semuaNamaDelegasi.length, jmlPCNU, jmlPondok, totPeserta: tot, mSyuriah, mLbm, mLain, pctSyuriah: pctM(mSyuriah), pctLbm: pctM(mLbm), pctLain: pctM(mLain) };
+    }
+
+    function renderSuratMandat() {
+      const kata = (document.getElementById('cari-mandat').value || '').toLowerCase();
+      const wadah = document.getElementById('daftar-mandat-wadah');
+      const st = hitungStatistikMandat();
+      document.getElementById('mandat-tot-delegasi').innerText = `(${st.totDelegasi})`;
+      document.getElementById('mandat-tot-pcnu').innerText = `(${st.jmlPCNU})`;
+      document.getElementById('mandat-tot-pondok').innerText = `(${st.jmlPondok})`;
+      document.getElementById('mandat-tot-peserta').innerText = `(${st.totPeserta})`;
+      document.getElementById('mandat-jab-syuriah').innerHTML = `${st.mSyuriah} <span class="text-xs font-normal text-slate-500">(${st.pctSyuriah}%)</span>`;
+      document.getElementById('mandat-jab-lbm').innerHTML = `${st.mLbm} <span class="text-xs font-normal text-slate-500">(${st.pctLbm}%)</span>`;
+      document.getElementById('mandat-jab-lain').innerHTML = `${st.mLain} <span class="text-xs font-normal text-slate-500">(${st.pctLain}%)</span>`;
+
+      const tersaring = dataMandat.filter(item => item.delegasi.toLowerCase().includes(kata) || item.nama.toLowerCase().includes(kata) || item.jabatan.toLowerCase().includes(kata));
+      if (tersaring.length === 0) { wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Data tidak ditemukan.</p>'; return; }
+
+      const grupTampil = {}; const urutan = new Array();
+      tersaring.forEach(item => { const k = item.delegasi.trim(); if (!grupTampil[k]) { grupTampil[k] = new Array(); urutan.push(k); } grupTampil[k].push(item); });
+
+      wadah.innerHTML = urutan.map((del, idxDel) => {
+        const list = grupTampil[del];
+        const tagJenis = del.toLowerCase().includes('pcnu') ? '<span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-semibold">PCNU</span>' : '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded font-semibold">Pondok / Non-PCNU</span>';
+        const barisOrang = list.map((p, i) => `<div class="flex justify-between items-center py-1.5 border-t border-slate-100 first:border-t-0 text-xs"><span class="font-semibold text-slate-800">${i + 1}. ${p.nama}</span><span class="text-[11px] text-slate-500 bg-slate-100 px-2 py-0.5 rounded shrink-0 ml-2">${p.jabatan || '-'}</span></div>`).join('');
+        return `<div class="p-4 hover:bg-slate-50/70 transition"><div class="flex justify-between items-center gap-2 mb-2"><div class="flex items-center gap-2 flex-wrap"><span class="text-xs font-bold text-slate-400">${idxDel + 1}.</span><h4 class="font-bold text-emerald-900 text-sm">${del} <span class="text-emerald-700 font-semibold">(${list.length} org)</span></h4></div>${tagJenis}</div><div class="pl-3 border-l-2 border-emerald-200">${barisOrang}</div></div>`;
+      }).join('');
+    }
+    function hitungStatistikSemua() {
       const total = semuaData.length;
       const pct = (jml, pembagi) => pembagi > 0 ? Math.round((jml / pembagi) * 100) : 0;
 
       const pcnuHadirSet = new Set();
-      semuaData.forEach(d => {
-        const u = d.utusan.trim().toLowerCase();
-        daftarPCNU.forEach(p => {
-          if (u === ('pcnu ' + p).toLowerCase()) pcnuHadirSet.add(p);
-        });
-      });
+      semuaData.forEach(d => { const u = d.utusan.trim().toLowerCase(); daftarPCNU.forEach(p => { if (u === ('pcnu ' + p).toLowerCase()) pcnuHadirSet.add(p); }); });
       const jmlPcnuHadir = pcnuHadirSet.size;
       document.getElementById('persen-pcnu').innerText = `${pct(jmlPcnuHadir, 45)}%`;
       document.getElementById('rincian-pcnu').innerText = `${jmlPcnuHadir}/45 PCNU Hadir`;
@@ -398,7 +510,6 @@
         document.getElementById(idTotal).innerText = list.length;
         document.getElementById(idRincian).innerText = `Ula: ${u} (${pct(u, list.length)}%) | Tsani: ${t} (${pct(t, list.length)}%)`;
       };
-
       updateKomisi('Waqi', 'total-waqiiyah', 'rincian-waqiiyah');
       updateKomisi('Maudlu', 'total-maudluiyah', 'rincian-maudluiyah');
       updateKomisi('Qonun', 'total-qonuniyah', 'rincian-qonuniyah');
@@ -406,32 +517,24 @@
       let jmlSyuriah = 0, jmlLbm = 0, jmlLain = 0;
       semuaData.forEach(d => {
         const bagian = (d.keterangan || '').split(' • ');
-        const jab = (bagian[1] || '').toLowerCase();
-        if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) {
-          jmlSyuriah++;
-        } else if (jab.includes('lbm')) {
-          jmlLbm++;
-        } else {
-          jmlLain++;
-        }
+        const jab = (bagian.at(1) || '').toLowerCase();
+        if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) jmlSyuriah++;
+        else if (jab.includes('lbm')) jmlLbm++;
+        else jmlLain++;
       });
       document.getElementById('stat-syuriah').innerHTML = `${jmlSyuriah} <span class="text-xs font-normal text-slate-500">(${pct(jmlSyuriah, total)}%)</span>`;
       document.getElementById('stat-lbm').innerHTML = `${jmlLbm} <span class="text-xs font-normal text-slate-500">(${pct(jmlLbm, total)}%)</span>`;
       document.getElementById('stat-lain').innerHTML = `${jmlLain} <span class="text-xs font-normal text-slate-500">(${pct(jmlLain, total)}%)</span>`;
     }
 
-        async function muatData() {
+    async function muatData() {
       const { data, error } = await db.from('absensi_lbm').select('*').order('created_at', { ascending: false });
-      if (!error && data) {
-        semuaData = data;
-        hitungStatistikSemua();
-        filterDaftar();
-      }
+      if (!error && data) { semuaData = data; hitungStatistikSemua(); filterDaftar(); }
     }
 
     function setFilterKomisi(kode) {
       filterKomisiAktif = kode;
-      ['SEMUA', 'Waqi', 'Maudlu', 'Qonun'].forEach(k => {
+      new Array('SEMUA', 'Waqi', 'Maudlu', 'Qonun').forEach(k => {
         document.getElementById('tab-' + k).className = k === kode ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white shrink-0' : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 shrink-0';
       });
       filterDaftar();
@@ -439,81 +542,34 @@
 
     function filterDaftar() {
       const kata = document.getElementById('cari-nama').value.toLowerCase();
-      const hasil = semuaData.filter(item =>
-        (item.nama.toLowerCase().includes(kata) || item.utusan.toLowerCase().includes(kata)) &&
-        (filterKomisiAktif === 'SEMUA' || (item.keterangan || '').includes(filterKomisiAktif))
-      );
+      const hasil = semuaData.filter(item => (item.nama.toLowerCase().includes(kata) || item.utusan.toLowerCase().includes(kata)) && (filterKomisiAktif === 'SEMUA' || (item.keterangan || '').includes(filterKomisiAktif)));
       renderDaftar(hasil);
     }
+
     function renderDaftar(data) {
       const wadah = document.getElementById('daftar-peserta');
-      if (data.length === 0) {
-        wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Belum ada data kehadiran pada kategori ini.</p>';
-        return;
-      }
-
-      const grup = {};
-      const urutanUtusan = [];
-      data.forEach(item => {
-        const key = item.utusan.trim();
-        if (!grup[key]) { grup[key] = []; urutanUtusan.push(key); }
-        grup[key].push(item);
-      });
-
+      if (data.length === 0) { wadah.innerHTML = '<p class="p-6 text-center text-sm text-slate-400">Belum ada data kehadiran pada kategori ini.</p>'; return; }
+      const grup = {}; const urutanUtusan = new Array();
+      data.forEach(item => { const key = item.utusan.trim(); if (!grup[key]) { grup[key] = new Array(); urutanUtusan.push(key); } grup[key].push(item); });
       const isPetugas = localStorage.getItem('petugas_lbm') === 'true';
 
       wadah.innerHTML = urutanUtusan.map(utusan => {
         const anggota = grup[utusan].slice().reverse();
         const jmlTotal = semuaData.filter(d => d.utusan.trim().toLowerCase() === utusan.toLowerCase()).length;
-        const badgeKuota = jmlTotal >= 2
-          ? `<span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-semibold">Lengkap (${jmlTotal} org)</span>`
-          : `<span class="text-[11px] bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full font-semibold">1/2 org</span>`;
-
+        const badgeKuota = jmlTotal >= 2 ? `<span class="text-[11px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full font-semibold">Lengkap (${jmlTotal} org)</span>` : `<span class="text-[11px] bg-orange-100 text-orange-800 px-2 py-0.5 rounded-full font-semibold">1/2 org</span>`;
         const daftarNamaHTML = anggota.map((item, idx) => {
           const ket = item.keterangan || '';
           const badgeWarna = ket.includes('Waqi') ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : ket.includes('Maudlu') ? 'bg-amber-50 text-amber-700 border-amber-200' : ket.includes('Qonun') ? 'bg-sky-50 text-sky-700 border-sky-200' : 'bg-slate-50 text-slate-600 border-slate-200';
-          
-          const kontrolJalsah = isPetugas ? `
-            <label class="flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer">
-              <input type="checkbox" ${item.jalsah_ula ? 'checked' : ''} onchange="ubahJalsah(${item.id}, 'jalsah_ula', this.checked)" class="accent-emerald-700"> Ula
-            </label>
-            <label class="flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer">
-              <input type="checkbox" ${item.jalsah_tsani ? 'checked' : ''} onchange="ubahJalsah(${item.id}, 'jalsah_tsani', this.checked)" class="accent-emerald-700"> Tsani
-            </label>
-            <button onclick="bukaModalEdit(${item.id})" class="text-xs text-amber-600 hover:text-amber-800 ml-1 font-bold" title="Edit">✏️</button>
-            <button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-1 font-bold" title="Hapus">✕</button>
-          ` : `
-            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.jalsah_ula ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">Ula ${item.jalsah_ula ? '✓' : '-'}</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.jalsah_tsani ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">Tsani ${item.jalsah_tsani ? '✓' : '-'}</span>
-          `;
-
-          return `
-            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 py-2 border-t border-slate-100 first:border-t-0">
-              <div>
-                <p class="font-semibold text-slate-800 text-sm">${idx + 1}. ${item.nama}</p>
-                ${ket ? `<span class="inline-block text-[11px] border px-1.5 py-0.5 rounded mt-0.5 ${badgeWarna}">${ket}</span>` : ''}
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                ${kontrolJalsah}
-              </div>
-            </div>`;
+          const kontrolJalsah = isPetugas ? `<label class="flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer"><input type="checkbox" ${item.jalsah_ula ? 'checked' : ''} onchange="ubahJalsah(${item.id}, 'jalsah_ula', this.checked)" class="accent-emerald-700"> Ula</label><label class="flex items-center gap-1 text-[11px] font-semibold text-slate-700 bg-slate-100 px-2 py-1 rounded cursor-pointer"><input type="checkbox" ${item.jalsah_tsani ? 'checked' : ''} onchange="ubahJalsah(${item.id}, 'jalsah_tsani', this.checked)" class="accent-emerald-700"> Tsani</label><button onclick="bukaModalEdit(${item.id})" class="text-xs text-amber-600 hover:text-amber-800 ml-1 font-bold" title="Edit">✏️</button><button onclick="hapusData(${item.id})" class="text-xs text-red-400 hover:text-red-600 ml-1 font-bold" title="Hapus">✕</button>` : `<span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.jalsah_ula ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">Ula ${item.jalsah_ula ? '✓' : '-'}</span><span class="text-[10px] px-1.5 py-0.5 rounded font-semibold ${item.jalsah_tsani ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-400'}">Tsani ${item.jalsah_tsani ? '✓' : '-'}</span>`;
+          return `<div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1.5 py-2 border-t border-slate-100 first:border-t-0"><div><p class="font-semibold text-slate-800 text-sm">${idx + 1}. ${item.nama}</p>${ket ? `<span class="inline-block text-[11px] border px-1.5 py-0.5 rounded mt-0.5 ${badgeWarna}">${ket}</span>` : ''}</div><div class="flex items-center gap-1.5 shrink-0">${kontrolJalsah}</div></div>`;
         }).join('');
-
-        return `
-          <div class="p-4 hover:bg-slate-50/70 transition">
-            <div class="flex justify-between items-center mb-2">
-              <h4 class="font-bold text-emerald-900 text-sm">${utusan}</h4>
-              ${badgeKuota}
-            </div>
-            <div class="pl-2 border-l-2 border-emerald-200">${daftarNamaHTML}</div>
-          </div>`;
+        return `<div class="p-4 hover:bg-slate-50/70 transition"><div class="flex justify-between items-center mb-2"><h4 class="font-bold text-emerald-900 text-sm">${utusan}</h4>${badgeKuota}</div><div class="pl-2 border-l-2 border-emerald-200">${daftarNamaHTML}</div></div>`;
       }).join('');
     }
-
     async function ubahJalsah(id, kolom, status) {
       const target = semuaData.find(d => d.id === id);
       if (target) target[kolom] = status;
-            hitungStatistikSemua();
+      hitungStatistikSemua();
       await db.from('absensi_lbm').update({ [kolom]: status }).eq('id', id);
     }
 
@@ -521,36 +577,23 @@
       e.preventDefault();
       const btn = document.getElementById('btn-simpan');
       btn.disabled = true; btn.innerText = 'Menyimpan...';
-
       const pilihUtusan = document.getElementById('pilih-utusan').value;
       const utusan = pilihUtusan === 'LAINNYA' ? document.getElementById('utusan-manual').value.trim() : pilihUtusan;
       const komisi = document.getElementById('komisi').value;
       const jalsah_ula = document.getElementById('cek-ula-awal').checked;
       const jalsah_tsani = document.getElementById('cek-tsani-awal').checked;
-
       const nama1 = document.getElementById('nama1').value.trim();
       const jab1 = document.getElementById('jabatan1').value === 'LAINNYA' ? document.getElementById('jabatan1-manual').value.trim() : document.getElementById('jabatan1').value;
-      const barisBaru = [{ nama: nama1, utusan, keterangan: jab1 ? `${komisi} • ${jab1}` : komisi, jalsah_ula, jalsah_tsani }];
-
+      const barisBaru = new Array({ nama: nama1, utusan, keterangan: jab1 ? `${komisi} • ${jab1}` : komisi, jalsah_ula, jalsah_tsani });
       const nama2 = document.getElementById('nama2').value.trim();
       if (nama2) {
         const jab2 = document.getElementById('jabatan2').value === 'LAINNYA' ? document.getElementById('jabatan2-manual').value.trim() : document.getElementById('jabatan2').value;
         barisBaru.push({ nama: nama2, utusan, keterangan: jab2 ? `${komisi} • ${jab2}` : komisi, jalsah_ula, jalsah_tsani });
       }
-
       const { error } = await db.from('absensi_lbm').insert(barisBaru);
       btn.disabled = false; btn.innerText = '+ Simpan ke Daftar Hadir';
-
-      if (!error) {
-        document.getElementById('nama1').value = '';
-        document.getElementById('nama2').value = '';
-        document.getElementById('jabatan1-manual').value = '';
-        document.getElementById('jabatan2-manual').value = '';
-        document.getElementById('nama1').focus();
-        muatData();
-      } else {
-        alert('Gagal menyimpan: ' + error.message);
-      }
+      if (!error) { document.getElementById('nama1').value = ''; document.getElementById('nama2').value = ''; document.getElementById('jabatan1-manual').value = ''; document.getElementById('jabatan2-manual').value = ''; document.getElementById('nama1').focus(); muatData(); }
+      else alert('Gagal menyimpan: ' + error.message);
     });
 
     function bukaModalEdit(id) {
@@ -560,15 +603,11 @@
       document.getElementById('edit-nama').value = item.nama;
       document.getElementById('edit-utusan').value = item.utusan;
       const bagian = (item.keterangan || '').split(' • ');
-      document.getElementById('edit-komisi').value = bagian[0] || "Komisi Waqi'iyah";
-      document.getElementById('edit-jabatan').value = bagian[1] || '';
+      document.getElementById('edit-komisi').value = bagian.at(0) || "Komisi Waqi'iyah";
+      document.getElementById('edit-jabatan').value = bagian.at(1) || '';
       document.getElementById('modal-edit').classList.remove('hidden');
     }
-
-    function tutupModalEdit() {
-      document.getElementById('modal-edit').classList.add('hidden');
-    }
-
+    function tutupModalEdit() { document.getElementById('modal-edit').classList.add('hidden'); }
     async function simpanEdit() {
       const id = document.getElementById('edit-id').value;
       const nama = document.getElementById('edit-nama').value.trim();
@@ -578,13 +617,10 @@
       if (!nama || !utusan) return alert('Nama dan utusan tidak boleh kosong!');
       const keterangan = jabatan ? `${komisi} • ${jabatan}` : komisi;
       const { error } = await db.from('absensi_lbm').update({ nama, utusan, keterangan }).eq('id', id);
-      if (!error) { tutupModalEdit(); muatData(); }
-      else alert('Gagal mengubah: ' + error.message);
+      if (!error) { tutupModalEdit(); muatData(); } else alert('Gagal mengubah: ' + error.message);
     }
+    async function hapusData(id) { if (confirm('Hapus nama ini dari daftar hadir?')) { await db.from('absensi_lbm').delete().eq('id', id); muatData(); } }
 
-    async function hapusData(id) {
-      if (confirm('Hapus nama ini dari daftar hadir?')) { await db.from('absensi_lbm').delete().eq('id', id); muatData(); }
-    }
     async function tambahDelegasiBaru() {
       const input = document.getElementById('input-delegasi-baru');
       const nama = input.value.trim();
@@ -605,36 +641,19 @@
     function renderTabelAdmin() {
       const kata = (document.getElementById('cari-pcnu').value || '').toLowerCase();
       const isPetugas = localStorage.getItem('petugas_lbm') === 'true';
-
-      const semuaDelegasi = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
-      Object.keys(dataAdmin).forEach(u => {
-        if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u);
-      });
-      semuaData.forEach(d => {
-        const u = d.utusan.trim();
-        if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u);
-      });
+      const semuaDelegasi = new Array(...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP);
+      Object.keys(dataAdmin).forEach(u => { if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u); });
+      semuaData.forEach(d => { const u = d.utusan.trim(); if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u); });
 
       let jmlMandat = 0, jmlIbarat = 0, jmlUang = 0;
-      semuaDelegasi.forEach(nama => {
-        const r = dataAdmin[nama] || {};
-        if (r.mandat) jmlMandat++; if (r.ibarat) jmlIbarat++; if (r.uang_reg) jmlUang++;
-      });
+      semuaDelegasi.forEach(nama => { const r = dataAdmin[nama] || {}; if (r.mandat) jmlMandat++; if (r.ibarat) jmlIbarat++; if (r.uang_reg) jmlUang++; });
       document.getElementById('rekap-admin').innerText = `Total ${semuaDelegasi.length} Delegasi • Mandat: ${jmlMandat} • Ibarat: ${jmlIbarat} • Uang Reg: ${jmlUang}`;
 
       document.getElementById('tabel-admin-body').innerHTML = semuaDelegasi.map((namaDelegasi, idx) => {
         if (!namaDelegasi.toLowerCase().includes(kata)) return '';
         const r = dataAdmin[namaDelegasi] || { mandat: false, ibarat: false, uang_reg: false, petugas: '' };
         const tandaPublik = (val) => val ? '<span class="text-emerald-600 font-bold">✅</span>' : '<span class="text-slate-300">-</span>';
-
-        return `<tr class="hover:bg-emerald-50/50">
-          <td class="p-3 text-center text-slate-500">${idx + 1}</td>
-          <td class="p-3 font-semibold text-slate-800">${namaDelegasi}</td>
-          <td class="p-3 text-center">${isPetugas ? `<input type="checkbox" ${r.mandat ? 'checked' : ''} onchange="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'mandat', this.checked)" class="w-4 h-4 accent-emerald-700 cursor-pointer">` : tandaPublik(r.mandat)}</td>
-          <td class="p-3 text-center">${isPetugas ? `<input type="checkbox" ${r.ibarat ? 'checked' : ''} onchange="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'ibarat', this.checked)" class="w-4 h-4 accent-emerald-700 cursor-pointer">` : tandaPublik(r.ibarat)}</td>
-          <td class="p-3 text-center">${isPetugas ? `<input type="checkbox" ${r.uang_reg ? 'checked' : ''} onchange="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'uang_reg', this.checked)" class="w-4 h-4 accent-emerald-700 cursor-pointer">` : tandaPublik(r.uang_reg)}</td>
-          <td class="p-3">${isPetugas ? `<input type="text" value="${r.petugas || ''}" onblur="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'petugas', this.value)" placeholder="Petugas..." class="w-full px-2 py-1 border rounded text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">` : `<span class="text-slate-600">${r.petugas || '-'}</span>`}</td>
-        </tr>`;
+        return `<tr class="hover:bg-emerald-50/50"><td class="p-3 text-center text-slate-500">${idx + 1}</td><td class="p-3 font-semibold text-slate-800">${namaDelegasi}</td><td class="p-3 text-center">${isPetugas ? `<input type="checkbox" ${r.mandat ? 'checked' : ''} onchange="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'mandat', this.checked)" class="w-4 h-4 accent-emerald-700 cursor-pointer">` : tandaPublik(r.mandat)}</td><td class="p-3 text-center">${isPetugas ? `<input type="checkbox" ${r.ibarat ? 'checked' : ''} onchange="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'ibarat', this.checked)" class="w-4 h-4 accent-emerald-700 cursor-pointer">` : tandaPublik(r.ibarat)}</td><td class="p-3 text-center">${isPetugas ? `<input type="checkbox" ${r.uang_reg ? 'checked' : ''} onchange="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'uang_reg', this.checked)" class="w-4 h-4 accent-emerald-700 cursor-pointer">` : tandaPublik(r.uang_reg)}</td><td class="p-3">${isPetugas ? `<input type="text" value="${r.petugas || ''}" onblur="simpanAdmin('${namaDelegasi.replace(/'/g, "\\'")}', 'petugas', this.value)" placeholder="Petugas..." class="w-full px-2 py-1 border rounded text-xs focus:outline-none focus:ring-1 focus:ring-emerald-500">` : `<span class="text-slate-600">${r.petugas || '-'}</span>`}</td></tr>`;
       }).join('');
     }
 
@@ -645,278 +664,118 @@
       renderTabelAdmin();
       await db.from('administrasi_pcnu').upsert(sekarang, { onConflict: 'pcnu' });
     }
-
-        async function downloadPDF() {
-      await muatData();
-      await muatDataAdmin();
+    async function downloadPDF() {
+      await muatData(); await muatDataAdmin();
+      if (dataMandat.length === 0) await muatSuratMandat();
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF('p', 'mm', 'a4');
-
-      const kuningHeader = new Array(253, 224, 71);
-      const hitamTeks = new Array(15, 23, 42);
-      const garisTabel = new Array(100, 116, 139);
-      const abuTotal = new Array(241, 245, 249);
-      const hijauHeader = new Array(6, 95, 70);
+      const kuningHeader = new Array(253, 224, 71), hitamTeks = new Array(15, 23, 42), garisTabel = new Array(100, 116, 139), abuTotal = new Array(241, 245, 249), hijauHeader = new Array(6, 95, 70);
 
       const hitungRincian = (anggota) => {
         let w = 0, m = 0, q = 0, s = 0, l = 0, n = 0;
         anggota.forEach(a => {
-          const bagian = (a.keterangan || '').split(' • ');
-          const kom = bagian[0] || '';
-          const jab = (bagian[1] || '').toLowerCase();
-          if (kom.includes('Waqi')) w++;
-          else if (kom.includes('Maudlu')) m++;
-          else if (kom.includes('Qonun')) q++;
-
-          if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++;
-          else if (jab.includes('lbm')) l++;
-          else n++;
+          const bagian = (a.keterangan || '').split(' • '); const kom = bagian.at(0) || ''; const jab = (bagian.at(1) || '').toLowerCase();
+          if (kom.includes('Waqi')) w++; else if (kom.includes('Maudlu')) m++; else if (kom.includes('Qonun')) q++;
+          if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++; else if (jab.includes('lbm')) l++; else n++;
         });
         return { w, m, q, s, l, n, jml: anggota.length };
       };
 
-      const listHadirPCNU = [];
-      const listAbsenPCNU = [];
+      const listHadirPCNU = new Array(), listAbsenPCNU = new Array();
       let totW = 0, totM = 0, totQ = 0, totS = 0, totL = 0, totN = 0;
-
       daftarPCNU.forEach((p, idx) => {
         const namaResmi = 'PCNU ' + p;
-        const anggota = semuaData.filter(d => d.utusan.trim().toLowerCase() === namaResmi.toLowerCase());
-        const r = hitungRincian(anggota);
-        if (r.jml > 0) {
-          totW += r.w; totM += r.m; totQ += r.q; totS += r.s; totL += r.l; totN += r.n;
-          listHadirPCNU.push([idx + 1, namaResmi, r.w || '', r.m || '', r.q || '', r.s || '', r.l || '', r.n || '', r.jml]);
-        } else {
-          listAbsenPCNU.push([idx + 1, namaResmi, '', '', '', '', '', '', 0]);
-        }
+        const r = hitungRincian(semuaData.filter(d => d.utusan.trim().toLowerCase() === namaResmi.toLowerCase()));
+        if (r.jml > 0) { totW += r.w; totM += r.m; totQ += r.q; totS += r.s; totL += r.l; totN += r.n; listHadirPCNU.push(new Array(idx + 1, namaResmi, r.w || '', r.m || '', r.q || '', r.s || '', r.l || '', r.n || '', r.jml)); }
+        else listAbsenPCNU.push(new Array(idx + 1, namaResmi, '', '', '', '', '', '', 0));
       });
 
-      const lebarKolom = {
-        0: { halign: 'center', cellWidth: 9 },
-        2: { halign: 'center', cellWidth: 13 },
-        3: { halign: 'center', cellWidth: 14 },
-        4: { halign: 'center', cellWidth: 13 },
-        5: { halign: 'center', cellWidth: 15 },
-        6: { halign: 'center', cellWidth: 13 },
-        7: { halign: 'center', cellWidth: 13 },
-        8: { halign: 'center', cellWidth: 15, fontStyle: 'bold' }
-      };
-
-      // 1. TABEL KEHADIRAN PCNU
-      doc.setFontSize(12);
-      doc.setFont(undefined, 'bold');
+      const lebarKolom = { 0: { halign: 'center', cellWidth: 9 }, 2: { halign: 'center', cellWidth: 13 }, 3: { halign: 'center', cellWidth: 14 }, 4: { halign: 'center', cellWidth: 13 }, 5: { halign: 'center', cellWidth: 15 }, 6: { halign: 'center', cellWidth: 13 }, 7: { halign: 'center', cellWidth: 13 }, 8: { halign: 'center', cellWidth: 15, fontStyle: 'bold' } };
+      doc.setFontSize(12); doc.setFont(undefined, 'bold');
       doc.text(`Daftar Rekap Kehadiran ${listHadirPCNU.length} Delegasi PCNU*`, 105, 14, { align: 'center' });
       doc.text('Bahtsul Masail Syuriyah PWNU Jawa Timur 2026', 105, 20, { align: 'center' });
-      doc.setFontSize(8.5);
-      doc.setFont(undefined, 'normal');
+      doc.setFontSize(8.5); doc.setFont(undefined, 'normal');
       doc.text("PP. Roudlotul Muta'allimin (Minggirsari) Kanigoro, Blitar • 12–13 Desember 2026", 105, 25, { align: 'center' });
+      if (listHadirPCNU.length > 0) listHadirPCNU.push(new Array('', 'TOTAL KEHADIRAN PCNU', totW, totM, totQ, totS, totL, totN, totS + totL + totN));
+      doc.autoTable({ startY: 29, head: new Array(new Array('NO', 'DELEGASI PCNU', 'Waqi', 'Maudlu', 'Qonun', 'Syuriah', 'LBM', 'Non**', 'Jumlah')), body: listHadirPCNU, theme: 'grid', styles: { fontSize: 7.5, cellPadding: 1.4, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 }, headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' }, columnStyles: lebarKolom, didParseCell: (data) => { if (data.row.index === listHadirPCNU.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = abuTotal; } } });
 
-      if (listHadirPCNU.length > 0) {
-        listHadirPCNU.push(['', 'TOTAL KEHADIRAN PCNU', totW, totM, totQ, totS, totL, totN, totS + totL + totN]);
-      }
-
-      doc.autoTable({
-        startY: 29,
-        head: [['NO', 'DELEGASI PCNU', 'Waqi', 'Maudlu', 'Qonun', 'Syuriah', 'LBM', 'Non**', 'Jumlah']],
-        body: listHadirPCNU,
-        theme: 'grid',
-        styles: { fontSize: 7.5, cellPadding: 1.4, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 },
-        headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' },
-        columnStyles: lebarKolom,
-        didParseCell: (data) => {
-          if (data.row.index === listHadirPCNU.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = abuTotal; }
-        }
-      });
-
-      // 2. TABEL KETIDAKHADIRAN PCNU
-      let yBerikut = doc.lastAutoTable.finalY + 8;
-      if (yBerikut > 250) { doc.addPage(); yBerikut = 16; }
-
-      doc.setFontSize(11);
-      doc.setFont(undefined, 'bold');
+      let yBerikut = doc.lastAutoTable.finalY + 8; if (yBerikut > 250) { doc.addPage(); yBerikut = 16; }
+      doc.setFontSize(11); doc.setFont(undefined, 'bold');
       doc.text(`Daftar Rekap Ketidakhadiran ${listAbsenPCNU.length} Delegasi PCNU*`, 105, yBerikut, { align: 'center' });
+      doc.autoTable({ startY: yBerikut + 3, head: new Array(new Array('NO', 'DELEGASI PCNU', 'Waqi', 'Maudlu', 'Qonun', 'Syuriah', 'LBM', 'Non**', 'Jumlah')), body: listAbsenPCNU, theme: 'grid', styles: { fontSize: 7.5, cellPadding: 1.4, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 }, headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' }, columnStyles: lebarKolom });
 
-      doc.autoTable({
-        startY: yBerikut + 3,
-        head: [['NO', 'DELEGASI PCNU', 'Waqi', 'Maudlu', 'Qonun', 'Syuriah', 'LBM', 'Non**', 'Jumlah']],
-        body: listAbsenPCNU,
-        theme: 'grid',
-        styles: { fontSize: 7.5, cellPadding: 1.4, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 },
-        headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' },
-        columnStyles: lebarKolom
-      });
-
-      // 3. TABEL DELEGASI NON PCNU (PESANTREN / MWCNU / LEMBAGA LAIN)
-      const daftarNonPCNU = [...daftarPP];
-      semuaData.forEach(d => {
-        const u = d.utusan.trim();
-        const isPCNU = daftarPCNU.some(p => ('pcnu ' + p).toLowerCase() === u.toLowerCase());
-        if (!isPCNU && !daftarNonPCNU.some(x => x.toLowerCase() === u.toLowerCase())) {
-          daftarNonPCNU.push(u);
-        }
-      });
-
-      const listNonPCNU = [];
-      let nonW = 0, nonM = 0, nonQ = 0, nonS = 0, nonL = 0, nonN = 0;
-      daftarNonPCNU.forEach((namaUtusan, idx) => {
-        const anggota = semuaData.filter(d => d.utusan.trim().toLowerCase() === namaUtusan.toLowerCase());
-        const r = hitungRincian(anggota);
-        nonW += r.w; nonM += r.m; nonQ += r.q; nonS += r.s; nonL += r.l; nonN += r.n;
-        listNonPCNU.push([idx + 1, namaUtusan, r.w || '', r.m || '', r.q || '', r.s || '', r.l || '', r.n || '', r.jml]);
-      });
-
-      if (listNonPCNU.length > 0) {
-        listNonPCNU.push(['', 'TOTAL KEHADIRAN NON PCNU', nonW, nonM, nonQ, nonS, nonL, nonN, nonS + nonL + nonN]);
+      const daftarNonPCNU = new Array(...daftarPP);
+      semuaData.forEach(d => { const u = d.utusan.trim(); const isPCNU = daftarPCNU.some(p => ('pcnu ' + p).toLowerCase() === u.toLowerCase()); if (!isPCNU && !daftarNonPCNU.some(x => x.toLowerCase() === u.toLowerCase())) daftarNonPCNU.push(u); });
+      const listNonPCNU = new Array(); let nonW = 0, nonM = 0, nonQ = 0, nonS = 0, nonL = 0, nonN = 0;
+      daftarNonPCNU.forEach((namaUtusan, idx) => { const r = hitungRincian(semuaData.filter(d => d.utusan.trim().toLowerCase() === namaUtusan.toLowerCase())); nonW += r.w; nonM += r.m; nonQ += r.q; nonS += r.s; nonL += r.l; nonN += r.n; listNonPCNU.push(new Array(idx + 1, namaUtusan, r.w || '', r.m || '', r.q || '', r.s || '', r.l || '', r.n || '', r.jml)); });
+      if (listNonPCNU.length > 0) listNonPCNU.push(new Array('', 'TOTAL KEHADIRAN NON PCNU', nonW, nonM, nonQ, nonS, nonL, nonN, nonS + nonL + nonN));
+      let yNon = doc.lastAutoTable.finalY + 8; if (yNon > 250) { doc.addPage(); yNon = 16; }
+      doc.setFontSize(11); doc.setFont(undefined, 'bold');
+      doc.text('Daftar Rekap Delegasi Non PCNU (Pesantren / Lembaga / Lainnya)', 105, yNon, { align: 'center' });
+      doc.autoTable({ startY: yNon + 3, head: new Array(new Array('NO', 'DELEGASI NON PCNU', 'Waqi', 'Maudlu', 'Qonun', 'Syuriah', 'LBM', 'Non**', 'Jumlah')), body: listNonPCNU, theme: 'grid', styles: { fontSize: 7.5, cellPadding: 1.4, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 }, headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' }, columnStyles: lebarKolom, didParseCell: (data) => { if (data.row.index === listNonPCNU.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = abuTotal; } } });
+      if (dataMandat.length > 0) {
+        doc.addPage(); const st = hitungStatistikMandat();
+        doc.setFontSize(12); doc.setFont(undefined, 'bold');
+        doc.text('DAFTAR PESERTA BERDASARKAN SURAT MANDAT', 105, 14, { align: 'center' });
+        doc.setFontSize(8.5); doc.setFont(undefined, 'normal');
+        doc.text(`Total Delegasi (${st.totDelegasi}) • PCNU (${st.jmlPCNU}) • Pondok/Non-PCNU (${st.jmlPondok}) • Total Peserta (${st.totPeserta})`, 105, 20, { align: 'center' });
+        doc.text(`Komposisi Jabatan: Syuriah ${st.mSyuriah} (${st.pctSyuriah}%)  |  LBM ${st.mLbm} (${st.pctLbm}%)  |  Selain Keduanya ${st.mLain} (${st.pctLain}%)`, 105, 25, { align: 'center' });
+        doc.autoTable({ startY: 29, head: new Array(new Array('No', 'Delegasi Dari', 'Nama Lengkap', 'Jabatan')), body: dataMandat.map((m, i) => new Array(i + 1, m.delegasi, m.nama, m.jabatan || '-')), styles: { fontSize: 7.5, cellPadding: 1.6 }, headStyles: { fillColor: hijauHeader } });
       }
 
-      let yNon = doc.lastAutoTable.finalY + 8;
-      if (yNon > 250) { doc.addPage(); yNon = 16; }
-
-      doc.setFontSize(11);
-      doc.setFont(undefined, 'bold');
-      doc.text(`Daftar Rekap Delegasi Non PCNU (Pesantren / Lembaga / Lainnya)`, 105, yNon, { align: 'center' });
-
-      doc.autoTable({
-        startY: yNon + 3,
-        head: [['NO', 'DELEGASI NON PCNU', 'Waqi', 'Maudlu', 'Qonun', 'Syuriah', 'LBM', 'Non**', 'Jumlah']],
-        body: listNonPCNU,
-        theme: 'grid',
-        styles: { fontSize: 7.5, cellPadding: 1.4, textColor: hitamTeks, lineColor: garisTabel, lineWidth: 0.2 },
-        headStyles: { fillColor: kuningHeader, textColor: hitamTeks, fontStyle: 'bold', halign: 'center' },
-        columnStyles: lebarKolom,
-        didParseCell: (data) => {
-          if (data.row.index === listNonPCNU.length - 1) { data.cell.styles.fontStyle = 'bold'; data.cell.styles.fillColor = abuTotal; }
-        }
-      });
-
-      // HALAMAN BERIKUTNYA: DAFTAR NAMA PESERTA & JALSAH
-      doc.addPage();
-      doc.setFontSize(12);
-      doc.setFont(undefined, 'bold');
+      doc.addPage(); doc.setFontSize(12); doc.setFont(undefined, 'bold');
       doc.text('DAFTAR NAMA PESERTA & KEHADIRAN JALSAH', 105, 15, { align: 'center' });
       const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
-      const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
-      doc.autoTable({
-        startY: 20,
-        head: [['No', 'Nama Lengkap & Gelar', 'Utusan', 'Komisi', 'Jabatan', 'Ula', 'Tsani']],
-        body: dataUrut.map((item, i) => {
-          const b = (item.keterangan || '').split(' • ');
-          return [i + 1, item.nama, item.utusan, b[0] || '-', b[1] || '-', item.jalsah_ula ? 'YA' : '-', item.jalsah_tsani ? 'YA' : '-'];
-        }),
-        styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: hijauHeader },
-        columnStyles: { 5: { halign: 'center' }, 6: { halign: 'center' } }
-      });
+      const dataUrut = new Array(...semuaData).sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
+      doc.autoTable({ startY: 20, head: new Array(new Array('No', 'Nama Lengkap & Gelar', 'Utusan', 'Komisi', 'Jabatan', 'Ula', 'Tsani')), body: dataUrut.map((item, i) => { const b = (item.keterangan || '').split(' • '); return new Array(i + 1, item.nama, item.utusan, b.at(0) || '-', b.at(1) || '-', item.jalsah_ula ? 'YA' : '-', item.jalsah_tsani ? 'YA' : '-'); }), styles: { fontSize: 8, cellPadding: 2 }, headStyles: { fillColor: hijauHeader }, columnStyles: { 5: { halign: 'center' }, 6: { halign: 'center' } } });
 
-      // HALAMAN TERAKHIR: REKAP ADMINISTRASI
-      doc.addPage();
-      doc.setFontSize(12);
-      doc.setFont(undefined, 'bold');
+      doc.addPage(); doc.setFontSize(12); doc.setFont(undefined, 'bold');
       doc.text('REKAP REGISTRASI ADMINISTRASI DELEGASI', 105, 15, { align: 'center' });
-      const semuaDelegasi = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
+      const semuaDelegasi = new Array(...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP);
       Object.keys(dataAdmin).forEach(u => { if (!semuaDelegasi.some(x => x.toLowerCase() === u.toLowerCase())) semuaDelegasi.push(u); });
-      doc.autoTable({
-        startY: 20,
-        head: [['No', 'Delegasi (PCNU / Pesantren / Lainnya)', 'Mandat', 'Ibarat', 'Uang Reg', 'Petugas']],
-        body: semuaDelegasi.map((nama, i) => {
-          const r = dataAdmin[nama] || {};
-          return [i + 1, nama, r.mandat ? 'YA' : '-', r.ibarat ? 'YA' : '-', r.uang_reg ? 'YA' : '-', r.petugas || '-'];
-        }),
-        styles: { fontSize: 8, cellPadding: 2 },
-        headStyles: { fillColor: hijauHeader },
-        columnStyles: { 2: { halign: 'center' }, 3: { halign: 'center' }, 4: { halign: 'center' } }
-      });
-
+      doc.autoTable({ startY: 20, head: new Array(new Array('No', 'Delegasi (PCNU / Pesantren / Lainnya)', 'Mandat', 'Ibarat', 'Uang Reg', 'Petugas')), body: semuaDelegasi.map((nama, i) => { const r = dataAdmin[nama] || {}; return new Array(i + 1, nama, r.mandat ? 'YA' : '-', r.ibarat ? 'YA' : '-', r.uang_reg ? 'YA' : '-', r.petugas || '-'); }), styles: { fontSize: 8, cellPadding: 2 }, headStyles: { fillColor: hijauHeader }, columnStyles: { 2: { halign: 'center' }, 3: { halign: 'center' }, 4: { halign: 'center' } } });
       doc.save('Laporan-Bahtsul-Masail-PWNU-Jatim-2026.pdf');
     }
+
     async function downloadExcel() {
-      await muatData();
-      await muatDataAdmin();
-
+      await muatData(); await muatDataAdmin();
+      if (dataMandat.length === 0) await muatSuratMandat();
       const wb = XLSX.utils.book_new();
-
       const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
-      const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
-      
+      const dataUrut = new Array(...semuaData).sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
       const rowsPeserta = dataUrut.map((item, i) => {
         const bagian = (item.keterangan || '').split(' • ');
         const isPCNU = daftarPCNU.some(p => ('pcnu ' + p).toLowerCase() === item.utusan.trim().toLowerCase());
         const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        return {
-          'No': i + 1,
-          'Nama Lengkap & Gelar': item.nama,
-          'Utusan': item.utusan,
-          'Kategori': isPCNU ? 'PCNU' : 'Non PCNU',
-          'Komisi / Status': bagian[0] || '-',
-          'Jabatan': bagian[1] || '-',
-          'Jalsah Ula': item.jalsah_ula ? 'Hadir' : 'Tidak',
-          'Jalsah Tsani': item.jalsah_tsani ? 'Hadir' : 'Tidak',
-          'Waktu Input': jam + ' WIB'
-        };
+        return { 'No': i + 1, 'Nama Lengkap & Gelar': item.nama, 'Utusan': item.utusan, 'Kategori': isPCNU ? 'PCNU' : 'Non PCNU', 'Komisi / Status': bagian.at(0) || '-', 'Jabatan': bagian.at(1) || '-', 'Jalsah Ula': item.jalsah_ula ? 'Hadir' : 'Tidak', 'Jalsah Tsani': item.jalsah_tsani ? 'Hadir' : 'Tidak', 'Waktu Input': jam + ' WIB' };
       });
-      const ws1 = XLSX.utils.json_to_sheet(rowsPeserta);
-      XLSX.utils.book_append_sheet(wb, ws1, 'Daftar Nama Peserta');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rowsPeserta), 'Daftar Nama Peserta');
 
-      const semuaUtusan = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
-      semuaData.forEach(d => {
-        const u = d.utusan.trim();
-        if (!semuaUtusan.some(x => x.toLowerCase() === u.toLowerCase())) semuaUtusan.push(u);
-      });
-
+      const semuaUtusan = new Array(...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP);
+      semuaData.forEach(d => { const u = d.utusan.trim(); if (!semuaUtusan.some(x => x.toLowerCase() === u.toLowerCase())) semuaUtusan.push(u); });
       const rowsRekap = semuaUtusan.map((namaUtusan, idx) => {
         const anggota = semuaData.filter(d => d.utusan.trim().toLowerCase() === namaUtusan.toLowerCase());
         let w = 0, m = 0, q = 0, s = 0, l = 0, n = 0;
-        anggota.forEach(a => {
-          const b = (a.keterangan || '').split(' • ');
-          const kom = b[0] || '';
-          const jab = (b[1] || '').toLowerCase();
-          if (kom.includes('Waqi')) w++;
-          else if (kom.includes('Maudlu')) m++;
-          else if (kom.includes('Qonun')) q++;
-          if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++;
-          else if (jab.includes('lbm')) l++;
-          else n++;
-        });
-        return {
-          'No': idx + 1,
-          'Delegasi': namaUtusan,
-          'Status': anggota.length > 0 ? 'Hadir' : 'Tidak Hadir',
-          'Waqi\'iyah': w,
-          'Maudlu\'iyah': m,
-          'Qonuniyah': q,
-          'Syuriah': s,
-          'LBM': l,
-          'Non / Lainnya': n,
-          'Total Peserta': anggota.length
-        };
+        anggota.forEach(a => { const b = (a.keterangan || '').split(' • '); const kom = b.at(0) || ''; const jab = (b.at(1) || '').toLowerCase(); if (kom.includes('Waqi')) w++; else if (kom.includes('Maudlu')) m++; else if (kom.includes('Qonun')) q++; if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++; else if (jab.includes('lbm')) l++; else n++; });
+        return { 'No': idx + 1, 'Delegasi': namaUtusan, 'Status': anggota.length > 0 ? 'Hadir' : 'Tidak Hadir', 'Waqi\'iyah': w, 'Maudlu\'iyah': m, 'Qonuniyah': q, 'Syuriah': s, 'LBM': l, 'Non / Lainnya': n, 'Total Peserta': anggota.length };
       });
-      const ws2 = XLSX.utils.json_to_sheet(rowsRekap);
-      XLSX.utils.book_append_sheet(wb, ws2, 'Rekap Delegasi');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rowsRekap), 'Rekap Delegasi');
 
-      const rowsAdmin = semuaUtusan.map((nama, idx) => {
-        const r = dataAdmin[nama] || {};
-        return {
-          'No': idx + 1,
-          'Delegasi': nama,
-          'Mandat': r.mandat ? 'YA' : '-',
-          'Ibarat': r.ibarat ? 'YA' : '-',
-          'Uang Reg': r.uang_reg ? 'YA' : '-',
-          'Petugas': r.petugas || '-'
-        };
-      });
-      const ws3 = XLSX.utils.json_to_sheet(rowsAdmin);
-      XLSX.utils.book_append_sheet(wb, ws3, 'Registrasi Administrasi');
+      if (dataMandat.length > 0) {
+        const st = hitungStatistikMandat();
+        const rowsMandat = dataMandat.map((m, i) => ({ 'No': i + 1, 'Delegasi Dari': m.delegasi, 'Kategori': m.delegasi.toLowerCase().includes('pcnu') ? 'PCNU' : 'Pondok / Non-PCNU', 'Nama Lengkap': m.nama, 'Jabatan': m.jabatan || '-' }));
+        rowsMandat.push({});
+        rowsMandat.push({ 'No': 'RINGKASAN', 'Delegasi Dari': `Delegasi: ${st.totDelegasi} (PCNU: ${st.jmlPCNU}, Non-PCNU: ${st.jmlPondok})`, 'Kategori': `Peserta: ${st.totPeserta}`, 'Nama Lengkap': `Syuriah: ${st.mSyuriah} (${st.pctSyuriah}%) | LBM: ${st.mLbm} (${st.pctLbm}%)`, 'Jabatan': `Selain Keduanya: ${st.mLain} (${st.pctLain}%)` });
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rowsMandat), 'Surat Mandat');
+      }
 
+      const rowsAdmin = semuaUtusan.map((nama, idx) => { const r = dataAdmin[nama] || {}; return { 'No': idx + 1, 'Delegasi': nama, 'Mandat': r.mandat ? 'YA' : '-', 'Ibarat': r.ibarat ? 'YA' : '-', 'Uang Reg': r.uang_reg ? 'YA' : '-', 'Petugas': r.petugas || '-' }; });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(rowsAdmin), 'Registrasi Administrasi');
       XLSX.writeFile(wb, 'Laporan-Rinci-Bahtsul-Masail-PWNU-Jatim-2026.xlsx');
     }
 
-    setInterval(() => {
-      muatData();
-      if (!document.getElementById('halaman-admin').classList.contains('hidden')) muatDataAdmin();
-    }, 5000);
-
-    muatData();
-    muatDataAdmin();
+    setInterval(() => { muatData(); if (!document.getElementById('halaman-admin').classList.contains('hidden')) muatDataAdmin(); }, 5000);
+    muatData(); muatDataAdmin(); muatSuratMandat();
   </script>
 </body>
 </html>
