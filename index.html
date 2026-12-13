@@ -451,8 +451,11 @@
 
         let filterJabMandatAktif = 'SEMUA';
 
-        function kategoriJabatanMandat(jabRaw) {
+            function kategoriJabatanMandat(jabRaw) {
       const j = (jabRaw || '').toLowerCase().trim();
+      if (j.includes('aktivis')) {
+        return 'LAIN';
+      }
       if (j.includes('syuriah') || j.includes('syuriyah') || j.includes('rais') || j.includes('katib') || j.includes("a'wan") || j.includes('awan')) {
         return 'SYURIAH';
       }
