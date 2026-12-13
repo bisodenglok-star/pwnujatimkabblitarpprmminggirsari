@@ -414,7 +414,10 @@
       document.getElementById('stat-lain').innerHTML = `${jmlLain} <span class="text-xs font-normal text-slate-500">(${pct(jmlLain, total)}%)</span>`;
     }
 
-    async function muatData() {
+        async function muatData() {
+      const { data, error } = await db.from('absensi_lbm').select('*').order('created_at', { ascending: false });
+      if (!error && data) {
+        semuaData = data;
         hitungStatistikSemua();
         filterDaftar();
       }
