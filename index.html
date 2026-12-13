@@ -221,23 +221,23 @@
         </div>
       </section>
 
-            <!-- Tab Filter Jabatan Surat Mandat -->
+                 <!-- Tab Filter Jabatan Surat Mandat -->
       <section class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <button onclick="setFilterJabMandat('SEMUA')" id="mtab-SEMUA" class="bg-emerald-800 text-white p-2.5 rounded-xl shadow-sm text-center transition">
+        <button onclick="setFilterJabMandat('SEMUA')" id="mtab-SEMUA" class="bg-emerald-800 text-white p-2.5 rounded-xl shadow-md text-center transition">
           <p class="text-sm font-bold" id="mandat-jab-semua">0 (100%)</p>
-          <p class="text-[11px] font-semibold">Semua Jabatan</p>
+          <p class="text-[11px] font-bold text-emerald-100" id="mlabel-SEMUA">Semua Jabatan</p>
         </button>
         <button onclick="setFilterJabMandat('SYURIAH')" id="mtab-SYURIAH" class="bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-emerald-700 text-center hover:bg-emerald-50 transition">
           <p class="text-sm font-bold" id="mandat-jab-syuriah">0 (0%)</p>
-          <p class="text-[11px] text-emerald-800 font-bold">Unsur Syuriah</p>
+          <p class="text-[11px] text-emerald-800 font-bold" id="mlabel-SYURIAH">Unsur Syuriah</p>
         </button>
         <button onclick="setFilterJabMandat('LBM')" id="mtab-LBM" class="bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-teal-600 text-center hover:bg-teal-50 transition">
           <p class="text-sm font-bold" id="mandat-jab-lbm">0 (0%)</p>
-          <p class="text-[11px] text-teal-800 font-bold">Unsur LBM</p>
+          <p class="text-[11px] text-teal-800 font-bold" id="mlabel-LBM">Unsur LBM</p>
         </button>
         <button onclick="setFilterJabMandat('LAIN')" id="mtab-LAIN" class="bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-amber-500 text-center hover:bg-amber-50 transition">
           <p class="text-sm font-bold" id="mandat-jab-lain">0 (0%)</p>
-          <p class="text-[11px] text-amber-800 font-bold">Selain Keduanya</p>
+          <p class="text-[11px] text-amber-800 font-bold" id="mlabel-LAIN">Selain Keduanya</p>
         </button>
       </section>
 
@@ -451,12 +451,12 @@
 
         let filterJabMandatAktif = 'SEMUA';
 
-    function kategoriJabatanMandat(jabRaw) {
+        function kategoriJabatanMandat(jabRaw) {
       const j = (jabRaw || '').toLowerCase().trim();
       if (j.includes('syuriah') || j.includes('syuriyah') || j.includes('rais') || j.includes('katib') || j.includes("a'wan") || j.includes('awan')) {
         return 'SYURIAH';
       }
-      if (j.includes('lbm') || j.includes('anggota')) {
+      if (j.includes('lbm') || j.includes('bahtsul masail') || j.includes('anggota')) {
         return 'LBM';
       }
       return 'LAIN';
@@ -464,12 +464,17 @@
 
     function setFilterJabMandat(kode) {
       filterJabMandatAktif = kode;
+      const warnaLabel = { SEMUA: 'text-emerald-800', SYURIAH: 'text-emerald-800', LBM: 'text-teal-800', LAIN: 'text-amber-800' };
+      const warnaBorder = { SEMUA: 'border-slate-400', SYURIAH: 'border-emerald-700', LBM: 'border-teal-600', LAIN: 'border-amber-500' };
       new Array('SEMUA', 'SYURIAH', 'LBM', 'LAIN').forEach(k => {
         const el = document.getElementById('mtab-' + k);
+        const lbl = document.getElementById('mlabel-' + k);
         if (k === kode) {
           el.className = 'bg-emerald-800 text-white p-2.5 rounded-xl shadow-md text-center transition';
+          lbl.className = 'text-[11px] font-bold text-emerald-100';
         } else {
-          el.className = 'bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 border-slate-300 text-center hover:bg-slate-50 transition';
+          el.className = `bg-white text-slate-800 p-2.5 rounded-xl shadow-sm border-b-4 ${warnaBorder[k]} text-center hover:bg-slate-50 transition`;
+          lbl.className = `text-[11px] font-bold ${warnaLabel[k]}`;
         }
       });
       renderSuratMandat();
