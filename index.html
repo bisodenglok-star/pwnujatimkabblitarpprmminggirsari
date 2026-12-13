@@ -158,6 +158,21 @@
           <p class="text-[10px] text-sky-700 font-semibold mt-0.5" id="rincian-qonuniyah">Ula: 0% | Tsani: 0%</p>
         </div>
       </section>
+            <!-- Statistik Unsur Jabatan (Syuriah, LBM, Lain-lain) -->
+      <section class="grid grid-cols-3 gap-2.5">
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-emerald-700 text-center">
+          <p class="text-base font-bold text-slate-800" id="stat-syuriah">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+          <p class="text-[11px] text-emerald-800 font-bold">Unsur Syuriah</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-teal-600 text-center">
+          <p class="text-base font-bold text-slate-800" id="stat-lbm">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+          <p class="text-[11px] text-teal-800 font-bold">Unsur LBM</p>
+        </div>
+        <div class="bg-white p-2.5 rounded-xl shadow-sm border-l-4 border-slate-500 text-center">
+          <p class="text-base font-bold text-slate-800" id="stat-lain">0 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
+          <p class="text-[11px] text-slate-700 font-bold">Lain-lain</p>
+        </div>
+      </section>
 
       <!-- Filter Komisi & Pencarian -->
       <section class="bg-white p-3.5 rounded-xl shadow-sm flex flex-col sm:flex-row justify-between items-center gap-3">
@@ -382,7 +397,21 @@
       updateKomisi('Maudlu', 'total-maudluiyah', 'rincian-maudluiyah');
       updateKomisi('Qonun', 'total-qonuniyah', 'rincian-qonuniyah');
     }
-
+      let jmlSyuriah = 0, jmlLbm = 0, jmlLain = 0;
+      semuaData.forEach(d => {
+        const bagian = (d.keterangan || '').split(' • ');
+        const jab = (bagian[1] || '').toLowerCase();
+        if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) {
+          jmlSyuriah++;
+        } else if (jab.includes('lbm')) {
+          jmlLbm++;
+        } else {
+          jmlLain++;
+        }
+      });
+      document.getElementById('stat-syuriah').innerHTML = `${jmlSyuriah} <span class="text-xs font-normal text-slate-500">(${pct(jmlSyuriah, total)}%)</span>`;
+      document.getElementById('stat-lbm').innerHTML = `${jmlLbm} <span class="text-xs font-normal text-slate-500">(${pct(jmlLbm, total)}%)</span>`;
+      document.getElementById('stat-lain').innerHTML = `${jmlLain} <span class="text-xs font-normal text-slate-500">(${pct(jmlLain, total)}%)</span>`;
     async function muatData() {
       const { data, error } = await db.from('absensi_lbm').select('*').order('created_at', { ascending: false });
       if (!error && data) {
