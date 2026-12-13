@@ -9,6 +9,7 @@
     document.write('<scr' + 'ipt src="https://cdn.jsdelivr.' + 'net/npm/@supabase/supabase-js@2"></scr' + 'ipt>');
     document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></scr' + 'ipt>');
     document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></scr' + 'ipt>');
+        document.write('<scr' + 'ipt src="https://cdnjs.cloudflare.' + 'com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></scr' + 'ipt>');
   </script>
 </head>
 <body class="bg-emerald-50 min-h-screen text-slate-800 font-sans">
@@ -51,9 +52,14 @@
             <h2 class="font-bold text-emerald-900">Input Kehadiran Peserta</h2>
             <p class="text-xs text-slate-500">Centang Jalsah Ula / Tsani langsung di daftar bawah</p>
           </div>
-          <button type="button" onclick="downloadPDF()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-lg shadow-sm transition shrink-0">
-            📄 Download Rekap PDF
-          </button>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="downloadPDF()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition">
+              📄 PDF
+            </button>
+            <button type="button" onclick="downloadExcel()" class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs px-3 py-2 rounded-lg shadow-sm transition">
+              📊 Excel Rinci
+            </button>
+          </div>
         </div>
         <form id="form-absen" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -822,6 +828,86 @@
       });
 
       doc.save('Laporan-Bahtsul-Masail-PWNU-Jatim-2026.pdf');
+    }
+    async function downloadExcel() {
+      await muatData();
+      await muatDataAdmin();
+
+      const wb = XLSX.utils.book_new();
+
+      const urutKomisi = (k) => !k ? 9 : k.includes('Waqi') ? 1 : k.includes('Maudlu') ? 2 : k.includes('Qonun') ? 3 : 4;
+      const dataUrut = [...semuaData].sort((a, b) => urutKomisi(a.keterangan) - urutKomisi(b.keterangan));
+      
+      const rowsPeserta = dataUrut.map((item, i) => {
+        const bagian = (item.keterangan || '').split(' • ');
+        const isPCNU = daftarPCNU.some(p => ('pcnu ' + p).toLowerCase() === item.utusan.trim().toLowerCase());
+        const jam = new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+        return {
+          'No': i + 1,
+          'Nama Lengkap & Gelar': item.nama,
+          'Utusan': item.utusan,
+          'Kategori': isPCNU ? 'PCNU' : 'Non PCNU',
+          'Komisi / Status': bagian[0] || '-',
+          'Jabatan': bagian[1] || '-',
+          'Jalsah Ula': item.jalsah_ula ? 'Hadir' : 'Tidak',
+          'Jalsah Tsani': item.jalsah_tsani ? 'Hadir' : 'Tidak',
+          'Waktu Input': jam + ' WIB'
+        };
+      });
+      const ws1 = XLSX.utils.json_to_sheet(rowsPeserta);
+      XLSX.utils.book_append_sheet(wb, ws1, 'Daftar Nama Peserta');
+
+      const semuaUtusan = [...daftarPCNU.map(p => 'PCNU ' + p), ...daftarPP];
+      semuaData.forEach(d => {
+        const u = d.utusan.trim();
+        if (!semuaUtusan.some(x => x.toLowerCase() === u.toLowerCase())) semuaUtusan.push(u);
+      });
+
+      const rowsRekap = semuaUtusan.map((namaUtusan, idx) => {
+        const anggota = semuaData.filter(d => d.utusan.trim().toLowerCase() === namaUtusan.toLowerCase());
+        let w = 0, m = 0, q = 0, s = 0, l = 0, n = 0;
+        anggota.forEach(a => {
+          const b = (a.keterangan || '').split(' • ');
+          const kom = b[0] || '';
+          const jab = (b[1] || '').toLowerCase();
+          if (kom.includes('Waqi')) w++;
+          else if (kom.includes('Maudlu')) m++;
+          else if (kom.includes('Qonun')) q++;
+          if (jab.includes('syuriah') || jab.includes('syuriyah') || jab.includes('rais') || jab.includes('katib')) s++;
+          else if (jab.includes('lbm')) l++;
+          else n++;
+        });
+        return {
+          'No': idx + 1,
+          'Delegasi': namaUtusan,
+          'Status': anggota.length > 0 ? 'Hadir' : 'Tidak Hadir',
+          'Waqi\'iyah': w,
+          'Maudlu\'iyah': m,
+          'Qonuniyah': q,
+          'Syuriah': s,
+          'LBM': l,
+          'Non / Lainnya': n,
+          'Total Peserta': anggota.length
+        };
+      });
+      const ws2 = XLSX.utils.json_to_sheet(rowsRekap);
+      XLSX.utils.book_append_sheet(wb, ws2, 'Rekap Delegasi');
+
+      const rowsAdmin = semuaUtusan.map((nama, idx) => {
+        const r = dataAdmin[nama] || {};
+        return {
+          'No': idx + 1,
+          'Delegasi': nama,
+          'Mandat': r.mandat ? 'YA' : '-',
+          'Ibarat': r.ibarat ? 'YA' : '-',
+          'Uang Reg': r.uang_reg ? 'YA' : '-',
+          'Petugas': r.petugas || '-'
+        };
+      });
+      const ws3 = XLSX.utils.json_to_sheet(rowsAdmin);
+      XLSX.utils.book_append_sheet(wb, ws3, 'Registrasi Administrasi');
+
+      XLSX.writeFile(wb, 'Laporan-Rinci-Bahtsul-Masail-PWNU-Jatim-2026.xlsx');
     }
 
     setInterval(() => {
